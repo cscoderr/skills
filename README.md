@@ -5,6 +5,7 @@ Agent skills for building polished apps with Claude.
 | Skill | Description |
 |---|---|
 | [illustrated-motion-apps](plugins/illustrated-motion-apps/skills/illustrated-motion-apps/SKILL.md) | Illustrated, gesture-driven app screens with spring animation, checked frame by frame. Flutter first |
+| [wobbo-stickers](plugins/wobbo-stickers/skills/wobbo-stickers/SKILL.md) | Animated stickers and mascots for Flutter, drawn as text with [wobbo](https://pub.dev/packages/wobbo) |
 
 ## illustrated-motion-apps
 
@@ -54,6 +55,33 @@ Describe what you want. The skill loads by itself when it fits:
 - macOS for the scripts, with ffmpeg and Python 3 (numpy, OpenCV) for studying videos, and Xcode for capturing from the iOS Simulator
 
 The notes on motion and art also apply to SwiftUI, React Native and web.
+
+## wobbo-stickers
+
+Teaches an agent to draw a character for the [wobbo](https://github.com/cscoderr/wobbo) package, look at it in every mood, fix it and put it in a Flutter app.
+
+### Install
+
+**Claude Code**
+
+```
+/plugin marketplace add cscoderr/skills
+/plugin install wobbo-stickers@cscoderr
+```
+
+**Other agents that support `SKILL.md`**
+
+Copy the folder [`plugins/wobbo-stickers/skills/wobbo-stickers`](plugins/wobbo-stickers/skills/wobbo-stickers) into the agent's skills folder.
+
+### Use
+
+> Make a cactus sticker that droops as its water runs out.
+
+> Our empty inbox looks sad. Put someone friendly there.
+
+### Requirements
+
+- Flutter. Stickers that follow a number need wobbo 0.2.0 or later
 
 ## Status
 

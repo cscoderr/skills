@@ -7,6 +7,11 @@
       "name": "illustrated-motion-apps",
       "source": "./plugins/illustrated-motion-apps",
       "description": "Build illustrated, gesture-driven app screens with spring animation, and check them frame by frame. Flutter first."
+    },
+    {
+      "name": "wobbo-stickers",
+      "source": "./plugins/wobbo-stickers",
+      "description": "Draw animated stickers and mascots as text with the wobbo package, look at them, and put them in a Flutter app."
     }
   ]
 }
