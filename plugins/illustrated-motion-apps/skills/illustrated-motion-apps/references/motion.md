@@ -106,6 +106,17 @@ The shading is what sells it.
 **Backdrop.** Dim behind a sheet by its progress, not on a separate timer, so that
 dragging the sheet brings the light back.
 
+**Words coming into focus.** For a few large words: each fades in over .38 s, .075 s
+apart, from a blur of about 12% of its height and 30% lower. Lay the whole text out
+first so nothing moves, and end as plain text. Never on long text: the blur is costly.
+
+**Circle reveal.** Uncover the next scene from the point that was touched, .5 to .6 s
+without overshoot. Its content starts after the circle has passed it. If words are
+there before their background, they hang in the air for a few frames.
+
+**Fast pans.** Blur along the direction of travel, about the distance covered in half a
+frame, and none at rest. Without it large objects flicker instead of moving.
+
 ## Idle life
 
 A blink takes .08 to .12 s to close and as long to open, every 2 to 5 s at uneven

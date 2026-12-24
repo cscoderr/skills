@@ -89,6 +89,10 @@ dx means the app is too far right.
 - **Tuning by eye what can be measured.** Two or three wrong turns cost more than
   measuring once.
 - **Fixing coordinates one by one** when they are all off alike: check geo.json.
+- **Good ends, broken middle.** Two scenes that each look right can still leave an
+  empty frame or two between them. Look at every cut 3 frames apart.
+- **Boxes or missing signs in test pictures.** Tests load no system fonts, and iOS
+  themes ask for one. Load a font under that name, and check signs such as ● and →.
 - **Averages hide errors.** Report how many elements pass and name those that fail.
 - **Colours from video** are shifted by compression. Sample flat areas over
   several frames, then prefer the likely system colour.

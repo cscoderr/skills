@@ -1,6 +1,6 @@
 {
   "name": "illustrated-motion-apps",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Build illustrated, gesture-driven app screens with spring animation, and check them frame by frame. Flutter first.",
   "author": { "name": "Tomiwa Idowu", "url": "https://github.com/cscoderr" },
   "homepage": "https://github.com/cscoderr/skills",
