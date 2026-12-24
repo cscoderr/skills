@@ -15,8 +15,8 @@ new one is 15 to 40 lines that you can write, look at and correct.
   Do not draw what is already there.
 - **Draw a new one.** Follow "Draw" below. Read `references/format.md` first: it
   is the whole format.
-- **Change one.** Find its text (in the app's assets, or in the package's
-  `assets/*.sticker`), copy it under a new name into the app, and edit that.
+- **Change one.** Edit the app's own file. For a ready-made one, `wobbo copy panda
+  my_panda` puts its text in the app under a new name; edit that.
 
 ## Put it in the app
 
@@ -65,15 +65,20 @@ or game; draw your own in the same mood instead.
 
 ## Look at it
 
-Reading coordinates does not tell you how it looks. Copy `assets/look_test.dart`
-into the app's `tool/` folder, then from the app:
+Reading coordinates does not tell you how it looks. Use the `wobbo` command:
 
 ```sh
-STICKER=assets/pip.sticker OUT=/tmp/pip.png flutter test tool/look_test.dart
+dart pub global activate wobbo_cli                       # once
+dart pub global run wobbo_cli:wobbo new pip              # a working sticker to start from, listed in pubspec.yaml
+dart pub global run wobbo_cli:wobbo check                # mistakes, by file and line
+dart pub global run wobbo_cli:wobbo sheet assets/pip.sticker -o /tmp/pip.png
 ```
 
-It draws each sticker in nine moods, small and on dark, halfway through its moves,
-and at five values of every input. A mistake in the file is reported with its line.
+`sheet` draws it at several sizes on white and on dark, in every mood, at five
+moments of its moves, and at five values of every input. It prints what each row
+shows. It needs no Flutter and takes about a second. `wobbo help` lists the rest,
+such as `list`, `copy` and `export`.
+
 Open the picture and check:
 
 - Is it clear who it is at the smallest size, and on the dark ground?
@@ -91,5 +96,7 @@ Run `flutter analyze` and the app's tests. Stickers never stop blinking, so
 `pumpAndSettle` waits for ever: use `pump(const Duration(seconds: 1))`. In tests,
 await `Stickers.load()` in `setUpAll`.
 
+The person can watch it move, and change with every save, with
+`wobbo preview assets/pip.sticker`. That command runs until it is stopped.
 People who would rather draw by hand can open the file in Wobbo Studio,
 https://wobbostudio.serverpod.space/studio/.

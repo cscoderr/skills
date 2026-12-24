@@ -82,6 +82,7 @@ Copy the folder [`plugins/wobbo-stickers/skills/wobbo-stickers`](plugins/wobbo-s
 ### Requirements
 
 - Flutter. Stickers that follow a number need wobbo 0.2.0 or later
+- The [`wobbo` command](https://pub.dev/packages/wobbo_cli), which the agent uses to check and look at its drawing: `dart pub global activate wobbo_cli`
 
 ## Status
 
