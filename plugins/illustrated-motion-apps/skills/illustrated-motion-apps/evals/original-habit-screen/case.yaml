@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: original-habit-screen
+expected_outcome: |
+  A working one-screen app with an original character, a thrown glass, visible mood changes, passing tests and an honest summary.
