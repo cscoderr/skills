@@ -55,6 +55,12 @@ same eyes, line weight and shading throughout. That is what makes them a family.
 Give important characters their own eyes and proportions. The starter's critters
 are samples: replace them rather than shipping them.
 
+A cast that is seen side by side (days of the week, categories) needs more than new colours: change the
+outline, the eyes and one thing it wears or holds. Test it filled in black at 40 px.
+
+Clothes are part of the silhouette. For clothes of a real culture look up the names and the cut of
+each piece, keep pattern and drape right, and ask someone who wears them before release.
+
 ## Expressions
 
 Keep the parts that change on tagged lines and pass the tags when painting:
@@ -64,7 +70,8 @@ Keep the parts that change on tagged lines and pass the tags when painting:
 ?happy f 6b3a1c S 170,262! 200,268 230,262! 222,296 200,304 178,296
 ```
 
-Most feeling comes from the brows, the lids and the mouth, in that order. A change
+Most feeling comes from the brows, the lids and the mouth, in that order. Under about 60 pt leave brows and
+lashes out: a small stroke near the eye reads as angry or sad. Cheeks and eye shape are safe. A change
 of face looks right when it happens under a blink or a hop, which hides the swap.
 
 ## Stickers

@@ -6,6 +6,8 @@ Agent skills for building polished apps with Claude.
 |---|---|
 | [illustrated-motion-apps](plugins/illustrated-motion-apps/skills/illustrated-motion-apps/SKILL.md) | Illustrated, gesture-driven app screens with spring animation, checked frame by frame. Flutter first |
 | [wobbo-stickers](plugins/wobbo-stickers/skills/wobbo-stickers/SKILL.md) | Animated stickers and mascots for Flutter, drawn as text with [wobbo](https://pub.dev/packages/wobbo) |
+| [mascot-onboarding](plugins/mascot-onboarding/skills/mascot-onboarding/SKILL.md) | First-run flows led by a character: what to ask, the words, permissions, account and paywall |
+| [rendered-3d-objects](plugins/rendered-3d-objects/skills/rendered-3d-objects/SKILL.md) | 3D badges, rewards and products that turn under the finger, without a 3D engine |
 
 ## illustrated-motion-apps
 
@@ -24,7 +26,7 @@ It includes:
 - a method, from the still picture to touch, choreography and checking
 - a Flutter starter app with a spring engine, a drawing format, scripted touches and tests
 - scripts that split a video into frames, measure its motion and compare it with your app
-- reference notes on motion, art, architecture and verification
+- reference notes on whole apps, use cases, a design system, motion, art, architecture and verification
 
 ### Install
 
@@ -83,6 +85,26 @@ Copy the folder [`plugins/wobbo-stickers/skills/wobbo-stickers`](plugins/wobbo-s
 
 - Flutter. Stickers that follow a number need wobbo 0.2.0 or later
 - The [`wobbo` command](https://pub.dev/packages/wobbo_cli), which the agent uses to check and look at its drawing: `dart pub global activate wobbo_cli`
+
+## mascot-onboarding
+
+Plans, writes and builds the first minutes of an app as a talk with a character. The Flutter example runs on the starter from `illustrated-motion-apps`.
+
+```
+/plugin install mascot-onboarding@cscoderr
+```
+
+> People drop off in our sign-up. Make it shorter and give it some character.
+
+## rendered-3d-objects
+
+Renders an object from 36 angles into one picture, and shows the angle that matches the finger. Needs a C compiler and Python 3.
+
+```
+/plugin install rendered-3d-objects@cscoderr
+```
+
+> Make a gold medal for a ten-day streak that I can spin.
 
 ## Status
 

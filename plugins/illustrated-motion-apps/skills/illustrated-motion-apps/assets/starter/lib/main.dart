@@ -3,9 +3,9 @@ import 'package:flutter/widgets.dart';
 
 import 'app.dart';
 import 'script.dart';
-import 'stage/art.dart';
-import 'stage/demo.dart';
-import 'stage/stage.dart';
+import 'core/art.dart';
+import 'core/demo.dart';
+import 'core/stage.dart';
 
 const artFiles = ['assets/art/critters.txt'];
 

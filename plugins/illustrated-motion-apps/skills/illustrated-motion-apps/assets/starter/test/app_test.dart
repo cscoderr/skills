@@ -7,10 +7,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:starter/app.dart';
 import 'package:starter/main.dart' show artFiles;
 import 'package:starter/script.dart';
-import 'package:starter/stage/art.dart';
-import 'package:starter/stage/demo.dart';
-import 'package:starter/stage/motion.dart';
-import 'package:starter/stage/stage.dart';
+import 'package:starter/core/art.dart';
+import 'package:starter/core/demo.dart';
+import 'package:starter/core/motion.dart';
+import 'package:starter/core/stage.dart';
 
 const screens = {
   'iPhone SE': (Size(375, 667), EdgeInsets.only(top: 20)),

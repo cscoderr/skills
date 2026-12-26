@@ -19,7 +19,8 @@ fades, colours and the camera should not. If everything bounces, nothing does.
 
 ## Recipes
 
-Values from the two source apps. Start here, then adjust by looking.
+Values from the two source apps, three from others, marked as measured, and some from the example app, marked as built. Start here,
+then adjust by looking.
 
 | What | Response | Damping |
 |---|---|---|
@@ -40,6 +41,16 @@ Values from the two source apps. Start here, then adjust by looking.
 | Camera pan or zoom | .62 | 1 |
 | Snap to page after a flick | .40 to .50 | .86 to .95 |
 | Keyboard, with content above it | .42 | 1 |
+| Rolling digits | .50 | .90 |
+| Words changing inside a button | .30 | 1 |
+| Dial resting on a value | .42 | .92 |
+| Fast sheet from the bottom (measured, 1.1% error) | .15 | 1 |
+| Banner widening at the top (measured, 0.9% error) | .16 | 1 |
+| Dimming behind a large object (measured, 2.2%) | .41 | 1 |
+| Reel stepping past, one step (built) | .13 | .90 |
+| Reel stopping on its value (built) | .42 | .62 |
+| Round table turning to a dish (built) | .55 | .74 |
+| Peeping over an edge, then ducking (built) | .42, .16 | .55, 1 |
 
 Closing is faster than opening and does not bounce: the user has finished with it.
 
@@ -86,6 +97,18 @@ Closing is faster than opening and does not bounce: the user has finished with i
 - Something thrown follows an arc (`- height * sin(pi * t)`) and turns on the way.
 - Cause before effect: the counter goes up when the coin arrives, not on the tap.
 
+## Order inside one event
+
+Seen again and again at 60 frames a second in finished apps. Frames after the touch:
+
+| Event | Order |
+|---|---|
+| Choosing a card | press 0, outline and tick 2 to 4, reply bubble starts 6, is there at 20, the character answers 24 |
+| Opening a sheet | edge moves 1, is at rest 12 to 24, its items 2 frames apart, main button last |
+| Next step of a flow | input leaves 0 to 15, characters come 3 to 6 apart, title, input, button words; all by 60 |
+| Something eaten or paid | throw 0, mouth opens on the way, arrives 20 to 30, **number turns in the same frame** |
+| Two pieces becoming one | lean in 0 to 24, light 24 to 33, new object 33, paper pieces gone by 96 |
+
 ## Special moves
 
 **Squash and stretch.** Drive it from vertical speed and keep the volume: scale y
@@ -117,6 +140,24 @@ there before their background, they hang in the air for a few frames.
 **Fast pans.** Blur along the direction of travel, about the distance covered in half a
 frame, and none at rest. Without it large objects flicker instead of moving.
 
+**Freeze for a hit.** `clock.hold(.04 to .1)` stops all time at the moment something heavy lands; a
+second value slows instead: `clock.hold(1.1, .22)` for a knockout. It is what makes a punch
+heavy. Only for hits, and off with Reduce Motion.
+
+**Reels that stop in turn.** For random looks: step a spring forward `n` times (9 for the first, 3 more for
+each next), the steps at `T * (.35 t + .65 t^2)` so that they get slower. The first stops after .75 s, each
+next .24 s later. Tick on each step, one burst at the end.
+
+**Coins to a purse.** Each has its own delay (.05 s apart), follows an arc and shrinks to 60%. The purse
+nudges and its number turns **when each lands**. Leave out the ones after about 12 and count them in the last.
+
+**A message from the island.** `Island` falls as a narrow drop, opens wide, then speaks; words leave
+first when it goes. Width, height, place and words have a spring each. While close, both shapes are blurred
+together and sharpened again, so that they flow like ink. Costly, so only while it moves.
+
+**A hand that shows how.** A hand slides along the real path for about 1.4 s, fades, waits, and repeats every 2.8 s
+while the object follows by a few degrees. It goes at the first touch.
+
 ## Idle life
 
 A blink takes .08 to .12 s to close and as long to open, every 2 to 5 s at uneven
@@ -141,4 +182,7 @@ the randomness so that replays match. Drop the swaying under Reduce Motion.
 | Mechanical | Same delay and size everywhere; synchronous blinking |
 | Like a slideshow | Cross-fades where an object should have travelled |
 | Right in the demo, wrong in the hand | Only tried with scripted, well-spaced touches |
+| Empty for a moment between screens | Old scene removed before the new one is painted; measured .3 to .4 s in two good apps |
+| Text looks double while something grows | Small and large version fade at the same time; let the first go before the second comes |
+| Like a glitch, when many things change at once | No order: let them stop one after the other |
 | Stuttering | See performance in `architecture.md` |

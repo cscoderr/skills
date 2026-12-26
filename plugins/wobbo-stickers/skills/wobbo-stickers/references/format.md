@@ -67,7 +67,7 @@ This robot starts asleep. A tap wakes it, it waves, and it dozes off again after
 |---|---|
 | `start STATE` | the state it begins in; `calm` without it |
 | `part NAME x,y` | names a piece that moves as one, and the point it turns round, like a shoulder |
-| `~NAME` before a shape | puts the shape in that part. Eyes and whole clips too |
+| `~NAME` before a shape | puts the shape in that part. Eyes and whole clips too: for a clip, only on its `clip` line, not on the lines inside or on `endclip` |
 | `move NAME SECONDS PART turn a b c ...` | turns the part through those degrees, evenly spread over the time, eased, again and again |
 | the same with `x`, `y`, `size`, `wide` or `tall` | slides it that far, or scales it in per cent: evenly, or one way only. Lines with the same move name play together |
 | `state NAME ...` | what a state means, in any of these words: |

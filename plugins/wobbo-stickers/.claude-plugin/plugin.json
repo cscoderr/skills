@@ -1,6 +1,6 @@
 {
   "name": "wobbo-stickers",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Draw animated stickers and mascots as text with the wobbo package, look at them, and put them in a Flutter app.",
   "author": { "name": "Tomiwa Idowu", "url": "https://github.com/cscoderr" },
   "homepage": "https://github.com/cscoderr/skills",

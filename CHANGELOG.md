@@ -1,5 +1,25 @@
 # Changelog
 
+## illustrated-motion-apps 0.2.0
+
+- Notes on building a whole app, a design system, use cases, and an index of the videos and pictures studied.
+- Starter: button, dial, rolling digits, hold, slide, sheet, bubble, island message and a small peeping character.
+- Starter: pages read as a list of named parts. `lib/stage/` is now `lib/core/` and `lib/shared/widgets/`.
+- Back on Android, larger text, and more tests.
+- How to keep a playful app from looking like a game, and a recap that shows one fact to a screen.
+
+## mascot-onboarding 0.1.0
+
+- First version: the order of a first-run flow, its words, permissions, consent, account and paywall, with a Flutter example.
+
+## rendered-3d-objects 0.1.0
+
+- First version: a small renderer, eight example objects, and a Flutter widget to turn them.
+
+## wobbo-stickers 0.1.1
+
+- Clearer notes on the drawing format.
+
 ## wobbo-stickers 0.1.0
 
 - First version: drawing a `.sticker` file, checking it as a picture, and using it in a Flutter app.

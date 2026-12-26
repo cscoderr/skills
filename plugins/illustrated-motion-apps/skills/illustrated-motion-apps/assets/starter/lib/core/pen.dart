@@ -23,28 +23,43 @@ class Grab {
 /// A touchable region, registered while painting so that what can be touched
 /// (and what VoiceOver reads) always matches what is on screen.
 class Hit {
-  const Hit(this.rect, this.id, {this.label, this.value, this.tap, this.grab, this.selected = false});
+  const Hit(this.rect, this.id, {this.label, this.value, this.tap, this.grab, this.selected = false, this.assist, this.adjust, this.after, this.enabled = true});
   final Rect rect;
   final String id;
   final String? label, value;
   final VoidCallback? tap;
   final Grab? grab;
   final bool selected;
+
+  /// What a screen reader's double tap does, where a finger holds or slides.
+  final VoidCallback? assist;
+
+  /// Up (1) or down (-1) one step, for dials and sliders.
+  final void Function(int by)? adjust;
+
+  /// What [value] will be after such a step; a screen reader wants to know.
+  final String Function(int by)? after;
+
+  /// False for a button that is there but cannot be used yet.
+  final bool enabled;
 }
 
 /// Drawing helpers over a canvas measured in design points.
 class Pen {
-  Pen(this.c);
+  Pen(this.c, {this.type = 1});
   final Canvas c;
   final List<Hit> hits = [];
   double _alpha = 1;
 
+  /// The text size the user chose, 1 when normal. [para] follows it.
+  final double type;
+
   static const double minTarget = 44;
 
   /// Later hits sit on top. Small ones grow to a comfortable 44 pt.
-  void hit(Rect r, String id, {String? label, String? value, VoidCallback? tap, Grab? grab, bool selected = false}) {
+  void hit(Rect r, String id, {String? label, String? value, VoidCallback? tap, Grab? grab, bool selected = false, VoidCallback? assist, void Function(int by)? adjust, String Function(int by)? after, bool enabled = true}) {
     final w = r.width < minTarget ? minTarget : r.width, h = r.height < minTarget ? minTarget : r.height;
-    hits.add(Hit(Rect.fromCenter(center: r.center, width: w, height: h), id, label: label, value: value, tap: tap, grab: grab, selected: selected));
+    hits.add(Hit(Rect.fromCenter(center: r.center, width: w, height: h), id, label: label, value: value, tap: tap, grab: grab, selected: selected, assist: assist, adjust: adjust, after: after, enabled: enabled));
   }
 
   /// Draws [f] with its own origin at ([x], [y]).
@@ -82,6 +97,43 @@ class Pen {
       Paint()
         ..color = Color.fromRGBO(20, 20, 45, a * _alpha)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, blur / 2));
+
+  /// Wrapped text with its top at [y]. Grows with the user's text size, so lay
+  /// out what follows from the height it returns. [measure] draws nothing.
+  double para(String s, double x, double y, double size,
+      {required double width,
+      FontWeight w = FontWeight.w400,
+      Color col = const Color(0xFF111113),
+      double align = 0,
+      double lead = 1.32,
+      int? maxLines,
+      double maxType = 2,
+      bool measure = false}) {
+    final big = size * type.clamp(1.0, maxType);
+    final a = measure ? 1.0 : (_alpha * 48).round() / 48;
+    final key = (s, big, w, col, a, width, align, lead, maxLines);
+    final was = _cache.remove(key);
+    if (was == null && _cache.length > 600) _cache.remove(_cache.keys.first)!.dispose();
+    final t = _cache[key] = was ??
+        (TextPainter(
+          text: TextSpan(
+              text: s,
+              style: TextStyle(
+                fontFamily: big < 20 ? 'CupertinoSystemText' : 'CupertinoSystemDisplay',
+                fontSize: big,
+                fontWeight: w,
+                color: a >= 1 ? col : col.withValues(alpha: col.a * a),
+                letterSpacing: tracking(big),
+                height: lead,
+              )),
+          textDirection: TextDirection.ltr,
+          textAlign: align == 0 ? TextAlign.left : (align == 1 ? TextAlign.right : TextAlign.center),
+          maxLines: maxLines,
+          ellipsis: maxLines == null ? null : '…',
+        )..layout(minWidth: width, maxWidth: width));
+    if (!measure && a > 0) t.paint(c, Offset(x - width * align, y));
+    return t.height;
+  }
 
   static final Map<Object, TextPainter> _cache = {};
 

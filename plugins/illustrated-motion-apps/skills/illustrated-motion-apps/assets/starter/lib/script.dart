@@ -1,4 +1,4 @@
-import 'stage/demo.dart';
+import 'core/demo.dart';
 
 /// The demo's touches: (frame, x, y) at 60 fps from finger down to finger up,
 /// in design points on the 402 x 874 canvas.

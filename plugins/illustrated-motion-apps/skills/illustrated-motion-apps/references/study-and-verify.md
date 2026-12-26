@@ -1,7 +1,7 @@
 # Study a video, then prove the match
 
 Contents: set up, find the screen, study, measure motion, replay, compare,
-measure, traps.
+measure, traps, showing the finished app.
 
 Needs ffmpeg and Python with `opencv-python` and `numpy`. Keep the study folder
 outside the project.
@@ -81,6 +81,20 @@ A line with a low `cc` has not been measured, whatever its dx says: the content
 differs, or the box is mostly empty. Read the direction from the signs: positive
 dx means the app is too far right.
 
+## Changing code, not looks
+
+When splitting or renaming, the picture must not change, and that can be proved:
+
+1. **Before**, render every page and state to PNG, on a small phone with large text too.
+2. Change the code, render again, and compare the pixels. Anything that differs gets looked at.
+   In one such change 22 of 26 sheets were the same, and the other 4 showed two real faults.
+3. **Compare all texts** before and after (every string literal, with the `${...}` parts cut out). A
+   screen reader label is not in any picture: a search and replace had turned one into "scale.grams".
+4. Run the tests; they find the missing touch area.
+
+Each of the four found something that the other three did not. Give checks that run at the same
+time their own copy of the project, or they delete each other's files.
+
 ## Traps
 
 - **Comparing old frames.** `capture.sh` moves earlier frames aside and stops if
@@ -93,8 +107,24 @@ dx means the app is too far right.
   empty frame or two between them. Look at every cut 3 frames apart.
 - **Boxes or missing signs in test pictures.** Tests load no system fonts, and iOS
   themes ask for one. Load a font under that name, and check signs such as ● and →.
+- **A picture from the last run.** If the render fails, the old file is still there and looks fine.
+  Compare file times, or delete it first.
 - **Averages hide errors.** Report how many elements pass and name those that fail.
 - **Colours from video** are shifted by compression. Sample flat areas over
   several frames, then prefer the likely system colour.
 - **Replay proves only the replay.** Test by hand afterwards, for everything the
   video does not show.
+
+## Showing the finished app
+
+To show an app as a piece of work, film it in use: one phone on a plain grey ground, one session without a cut,
+no headlines and no music. The strongest recordings studied do it this way (number 16 in the index).
+
+- Let a script touch the real app and draw every frame. Find targets by their touch id, and **stop with an
+  error when one is not there**, or the film quietly shows nothing happening.
+- Go through it as a new user would: first screen, questions with their dials, typing, then each page once.
+- Play it 1.2 to 1.3 times quicker by stepping the clock further each frame. Springs keep their shape.
+- Touches are a pale grey dot, shown only while the finger is down.
+- **Take the sound from the haptics.** The app already says when something clicks, lands or is eaten. Write down
+  every call with its time, give each kind a short quiet sound, and nothing has to be placed by hand.
+- Draw a status bar whose colour follows the page behind it.

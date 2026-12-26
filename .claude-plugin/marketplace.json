@@ -12,6 +12,16 @@
       "name": "wobbo-stickers",
       "source": "./plugins/wobbo-stickers",
       "description": "Draw animated stickers and mascots as text with the wobbo package, look at them, and put them in a Flutter app."
+    },
+    {
+      "name": "mascot-onboarding",
+      "source": "./plugins/mascot-onboarding",
+      "description": "Design and build a first-run flow led by a character: questions, words, permissions, account and paywall, with a working Flutter example."
+    },
+    {
+      "name": "rendered-3d-objects",
+      "source": "./plugins/rendered-3d-objects",
+      "description": "Make 3D badges, rewards and products that turn under the finger, and put them in a Flutter app as rendered pictures. No Blender needed."
     }
   ]
 }
