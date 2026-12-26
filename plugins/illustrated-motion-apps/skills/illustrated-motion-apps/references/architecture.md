@@ -90,6 +90,8 @@ For damping 1: `b = v + w*d`, `e = exp(-w*dt)`, `off = (d + b*dt)*e`, `v = b*e -
 ## Performance
 
 - **Sleep.** Nothing redraws when nothing moves. Test it. A screen that always redraws is hot and drains the battery.
+- **Keep the clock above all pages.** Many frameworks pause what a new page covers. A clock that lives in the first
+  page stops there, and everything on the second stands still.
 - **Avoid layers.** Group opacity, blur and large masks cost the most. Draw blurred things once into a picture.
 - **Do not build paths each frame** if they do not change.
 - **Skip what cannot be seen**: off screen, or under .4% opacity.

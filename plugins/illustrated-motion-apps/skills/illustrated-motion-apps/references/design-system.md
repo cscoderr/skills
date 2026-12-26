@@ -115,7 +115,20 @@ difference between a demo and an app.
 | Error | What happened, what to do, "Try again"; keep what was typed |
 | Waiting for someone | Say for whom: "Asking Dad". Not a spinner, not "done" |
 | Done | The result, not only a tick: "$61 a month saved" |
+| Nothing left | Words in the place of the number: "All done". A giant 0 reads as a bad score, on the best day of all |
+| Nothing planned | Its own words: "Free day". It is not a day that went wrong |
 | Undo | 5 s, for deleting and spending. Better than "Are you sure?" for small things |
+
+The heading has to be true in every state too. "Left today" over "All done", or "Left on Monday" for a Monday that
+is finished, is a sentence nobody would say. Read heading, number and pill aloud together, for each state.
+
+**Draw every count, not only the nice one.** Whatever repeats (stickers on a card, chips, avatars) gets a picture with
+1, 2, 5, 7, 8, 9 and 11 of them:
+
+- None alone on a last row. One row while they fit, then rows of nearly the same length: 5 and 4, not 8 and 1.
+- A few stand together under the text. From about five they use the whole width, or the gap at the end looks like
+  something is missing.
+- Give the number and the words that replace it the same height, so the page does not move when they change.
 
 ## iPhone and Android
 

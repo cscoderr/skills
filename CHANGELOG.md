@@ -1,5 +1,12 @@
 # Changelog
 
+## illustrated-motion-apps, not released yet
+
+- From building a habit tracker: a page for making a thing, what belongs in settings and a privacy policy, and a
+  calendar as a map.
+- States for "nothing left" and "nothing planned", and layouts that hold for any number of items.
+- More traps when checking: tidy example data, text that just fits, fixed waits, and the owner's own data on a device.
+
 ## illustrated-motion-apps 0.2.0
 
 - Notes on building a whole app, a design system, use cases, and an index of the videos and pictures studied.

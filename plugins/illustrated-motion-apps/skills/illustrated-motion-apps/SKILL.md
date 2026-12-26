@@ -6,9 +6,9 @@ description: Build playful, illustrated, gesture-driven mobile apps and screens 
 # Illustrated motion apps
 
 This is a way of building screens where the drawing, the motion and the touch
-feel like one thing, in whatever framework the app uses. It comes from three apps (a social leaderboard matched to
-a video frame by frame, an illustrated day planner, and a calorie app taken through many
-rounds of criticism) and from 19 studied recordings of other people's work.
+feel like one thing, in whatever framework the app uses. It comes from four apps (a social leaderboard matched to
+a video frame by frame, an illustrated day planner, and a calorie app and a habit tracker taken
+through many rounds of criticism) and from 19 studied recordings of other people's work.
 
 The mascot is optional. The method is for any screen where objects are touched; without a
 character leave out the idle life and keep the rest.
@@ -147,7 +147,7 @@ Use them if they are installed; otherwise do the simple version and say what is 
 
 ## Reference files
 
-- `references/whole-app.md`: what to ask the owner first, looking like a tool and not a game, choosing screens, layers, gestures, naming, rewards, recaps (only for apps that earn one), settings, and
+- `references/whole-app.md`: what to ask the owner first, looking like a tool and not a game, choosing screens, layers, gestures, naming, rewards, recaps (only for apps that earn one), settings and privacy, the page that makes a thing, and
   care with weight and food.
 - `references/use-cases.md`: kinds of screens, how each is built, numbers, usual mistakes.
 - `references/design-system.md`: colour, type, space, components, states, iPhone and Android, conflicts

@@ -253,6 +253,32 @@ Live tiles, each showing what it sets: the goal is a tank you fill, reminders a 
 units a wheel, the looks tile has the character peeking in. A tile is still one
 large button with a name, a value and a selected state.
 
+In a tool a plain page does the same with less: each choice shows its result beside it. Three small pictures of
+the app itself for light, dark and automatic; a row of weekdays where Sunday walks to the other end.
+
+What people look for there, besides the switches:
+
+- **Where their data is**, in one line, before they have to ask. If it is only on the phone, say too that deleting
+  the app deletes it.
+- **Privacy policy**, readable in the app without a connection. Write only what the code really does, including
+  backups and any service it calls, and change it together with the code. The owner has to approve it before release.
+- **Website and contact**, from the owner. Never fill in an address: leave the row out of a release until it is
+  known, and list it in the report.
+- **Erase everything**, last, with a question that says what is lost.
+- **Example data** that can be added and removed again without touching what the user made (give it its own ids).
+
+## Making and changing a thing
+
+Adding a habit, a goal or a trip is a **page**, not a dialog, once it has more than a name. What makes it pleasant:
+
+- The thing itself is large at the top and changes as you fill in the form. Its colour fills the top of the page.
+- Only the name is asked for. Everything else has a sensible value already.
+- A few **ideas** fill in the whole page with one tap, and go away once there is a name.
+- Typing may choose the picture, until the user has chosen one by hand. Then never again.
+- The button stays in sight above the keyboard, names the result ("Add Go for a run"), and says what is missing
+  until then. With large text it scrolls along instead.
+- The same page changes the thing later, with delete at the end and an undo after it.
+
 ## Goals and plans
 
 A goal alone ("lose weight") leaves people asking *how*. Follow it with a target and a way there, on
@@ -311,4 +337,6 @@ finished pages afterwards broke four things.
 - [ ] The goal leads to something to do, and that shows again after onboarding
 - [ ] There is a recap only if the app earns one; then two different weeks give two different recaps, and none of it could belong to another app
 - [ ] Nothing praises eating less
+- [ ] The first screen was looked at empty, half done, all done, on a free day, and with one item more than fits
+- [ ] Settings say where the data is; the privacy policy matches what the code does
 - [ ] What is pretend (accounts, sensors, reminders) is listed in the report

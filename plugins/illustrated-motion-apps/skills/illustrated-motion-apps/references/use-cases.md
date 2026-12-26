@@ -45,6 +45,21 @@ neck grows with hours, a moon waxes with sleep.
 Wrong: spending or deleting by a tap on the character, without undo. A shape that is only
 drawn for the middle values. Guilt.
 
+## A calendar as a map
+
+Many days at once, as squares that get darker the more was done.
+
+- **Only a full day gets the full colour.** Ready-made charts often round up, and five of six then looks done.
+- "Nothing planned" is not "nothing done": show it differently, or a free Sunday looks like a failure.
+- On the first page it must not push the number and the list down. Show one row of seven days, and let a tap on
+  the date open five weeks. Build it as one sheet of rows behind a window that grows; closed, the window shows
+  the row of the chosen day. Seven days that end today keep each weekday in its column.
+- **Nothing above it may change height when a day is chosen**, or the map moves away under the finger.
+- Squares of about 15 pt are for looking and sliding over; days that are tapped need about 44 pt.
+- Keep the shades between empty and full pale. They carry a number, and the full days have to stand out.
+- Each day can be a small face: asleep, awake, glad. Never sad for a missed day. They stay still, so the clock sleeps.
+- A screen reader gets the date and "4 of 6 done", not a colour.
+
 ## A collection
 
 Things are objects in a space, not rows, and there is still a list.

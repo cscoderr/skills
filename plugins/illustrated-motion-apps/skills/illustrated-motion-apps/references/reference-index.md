@@ -82,6 +82,17 @@ app's experience:
 | Pages with all drawing in them | Hard to read | Named parts |
 | Large mascot everywhere | Some will not like it | Subtle ones too |
 
+A second example, the habit tracker Peel, made with these notes:
+
+| What was shown | What came back | Rule |
+|---|---|---|
+| Adding a habit in a sheet, then as a plain form | "Can it be a page", "can be better" | The thing large on top, ideas, one button |
+| Settings in a sheet | "A better page" | Choices that show their result |
+| Settings without a word about data | "Let them know the data is on their phone" | Say it before they ask; policy in the app |
+| History only inside each habit | A map on the first page too | One row that opens to five weeks |
+| Map of plain squares | "Add a mascot to each box" | The day itself is the small character |
+| A finished day with a giant 0, and a seventh sticker alone on a second row | "That home card looks odd" | Words when nothing is left; draw every count |
+
 Everyday apps were read about for **which screens people expect**, from their store pages and
 reviews, not used by hand: Sweatcoin, Yazio, MyFitnessPal, Lifesum, Lose It, Finch, Cal AI, Duolingo.
 No numbers or drawings were taken from them.

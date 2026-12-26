@@ -115,6 +115,16 @@ time their own copy of the project, or they delete each other's files.
 - **Replay proves only the replay.** Test by hand afterwards, for everything the
   video does not show.
 
+- **Only tidy example data.** Six habits, half of them done, looked right in every picture. The owner added a seventh
+  and finished them all, and the card looked odd at once. Draw the finished, the empty and the overfull day too.
+- **Text that fits in one font.** A line that just fits can wrap with another font, a longer month or larger text, and
+  push down what is below it. Test that the thing under the finger stays where it is.
+- **Waiting a fixed time on a device.** A slow build makes it fail for no reason. Wait until the thing is there,
+  with a limit.
+- **Someone else's data on the device.** The owner may be using the app while you work. Test on a simulator of its
+  own, copy the saved data before you update theirs, and compare it afterwards. If something is gone, read the
+  device log before blaming the code or the user.
+
 ## Showing the finished app
 
 To show an app as a piece of work, film it in use: one phone on a plain grey ground, one session without a cut,
