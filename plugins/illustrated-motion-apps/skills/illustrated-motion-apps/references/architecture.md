@@ -1,130 +1,116 @@
 # Architecture
 
-Contents: how it fits together, structure, performance, accessibility and
-platform manners, screens, other frameworks.
+Contents: principles, structure, what to use in each framework, names used in these notes, the spring as maths, performance,
+accessibility and platform manners, screens.
 
-## How it fits together
+These are principles, not a layout to copy. Use the framework, state handling and folder names the project has.
 
-`Stage` receives touches and paints one `Scene` through a `Pen`. The scene owns
-plain state and springs. The clock moves the springs and asks for a repaint. While
-painting, the scene registers touchable areas with `Pen.hit`; the same list
-decides what a touch means and what VoiceOver reads.
+## Principles
 
-Everything is measured in points on a canvas 402 wide, whatever the screen.
-`height` and `safe` vary, so hang things from the top, the bottom or a proportion
-of the height, never from a fixed 874.
-
-`Grab.end` is called for every press on a grabbable area, also without a drag, so
-it is the one place to settle things. `replaying` is true during a demo: silence
-haptics, sound and network there.
+1. **State changes at once, the picture follows.** A tap changes plain state; springs chase it. Never wait for an
+   animation to finish before the state is true.
+2. **One clock** for what moves together, that a test can step. It sleeps when nothing moves.
+3. **Interruptible.** A new target keeps the present position and speed. If the framework's own animation starts
+   again from zero, use another one.
+4. **One owner for what crosses parts.** Food that flies from a list to a character belongs to neither. Put it in
+   a layer above both (an overlay, a shared canvas), and ask both where they are.
+5. **Sums apart from drawing.** Goals, plans and recaps are plain functions with tests of their own.
+6. **Hang things** from the top, the bottom or a share of the height, never from one phone's size.
 
 ## Structure
 
-Someone who opens a page should read *what is on it*, not how it is drawn. Give each feature
-three folders:
+Someone who opens a page should read *what is on it*, not how it is drawn. One possible shape, by feature:
 
 ```
-lib/
-  core/                          engine: motion, pen, stage, art, kit, part
-  shared/widgets/                used by more than one feature: main_button, dial, tab_bar ...
-  app/                           the scene that holds the features, and the theme
-  data/                          what is saved, and sums such as a plan (no drawing, tested alone)
-  features/move/
-    models/move_controller.dart  springs, state, actions, where things are (no drawing)
-    view/move_page.dart          the list of parts, and nothing else
-    widgets/                     spinning_planet.dart, flag.dart, week_bars.dart ...
+core or shared     motion, colours, controls used by more than one feature
+data               what is saved, and sums (no drawing)
+features/<name>    state and actions  |  the page: a list of named parts  |  one file per part
 ```
 
-If the project has its own folder names, use those. A part moves to `shared/widgets/` when a second
-feature needs it, not before. `core/` never imports a feature.
-
-```dart
-/// Walk around a planet. Every kilometre earns coins.
-class MovePage extends StandingPage {
-  const MovePage(this.move);
-  final MoveController move;
-
-  @override
-  List<Part> build() => [Sky(move), SpinningPlanet(move), PathCoins(move), DistanceFlag(move)];
-
-  @override
-  List<Part> buildFront() => [PathGrass(move), WalkedButton(move), CoinPurse(move)];
-}
-```
-
-- `lib/core/part.dart` has `Part` (one named drawing), `PartStack` (a part made of parts) and
-  `StandingPage` (`build` goes behind the character, `buildFront` in front). The list is back to
-  front, like the children of a `Stack`.
-- A part is made fresh each frame, so it holds **no state**: springs live in the controller.
-- Name parts after what is seen (`WaterGlass`, `RedCurtain`), one line of comment on each. Two or three
-  small ones that belong together may share a file. Aim for under 150 lines a part, 400 a controller.
-- They look like widgets but are not. **Say so in the readme.** They share one canvas because food,
-  coins and the character cross from one part to the next. Where nothing crosses, real widgets are better.
-- A small base class per feature (`abstract class MovePart extends Part`) gives its parts the
-  controller, `app` and `clock` without repeating them.
-- Do not name a controller field on the scene `move`, `down` or `up`: those are the scene's touch methods.
-
-The scene keeps the current screen, asks the pages to paint in depth order, and owns what they share
-(character, data, messages). Buttons, dials, sheets and the like are in `shared/widgets/controls.dart`; one object
-per control, made in the controller. In a larger app give each control its own file.
-
-What is not a spring (a hold filling up, loose objects) runs through `clock.run`, which
-keeps the clock awake until it returns false. Keep content in a data file, apart from
-drawing. Real apps need loading, empty and error states: draw those too.
+- Name parts after what is seen (`WaterGlass`, `DistanceFlag`), with one line of comment.
+- State and springs live in one place per feature, not in the parts.
+- A part moves to `shared` when a second feature needs it, not before. `core` never imports a feature.
+- About 150 lines a part and 400 for the state of a feature are signs to split, not limits.
+- Drawn parts and ordinary components follow the same rule, so a page reads the same whichever they are.
+- If a part looks like a component of the framework and is not, say so in the readme.
+- Keep content in a data file, apart from drawing. Real apps need loading, empty and error states: draw those too.
 
 Moving drawing code between files: see "Changing code, not looks" in `study-and-verify.md`.
 
+## What to use
+
+| | SwiftUI | Jetpack Compose | React Native | Flutter | Web |
+|---|---|---|---|---|---|
+| Springs | `.spring(response:dampingFraction:)`, same numbers | `spring(dampingRatio, stiffness)` with `Animatable` | Reanimated `withSpring` | `SpringSimulation`, or the starter's `Spring` | Motion, or the maths below |
+| Ordinary parts | Views | Composables | Components | Widgets | Elements |
+| Drawing | `Canvas`, `Path` | `Canvas`, `Path` | Skia, or SVG | `CustomPainter`, or the starter's `Stage` | SVG for a few pieces, else canvas |
+| Finger speed | `DragGesture` `velocity` | `VelocityTracker` | Gesture Handler `velocityX` | `DragEndDetails.velocity` | pointer events, last 50 ms |
+| Exact frames | own clock in `TimelineView` | test `mainClock` | shared value for time | `tester.pump(duration)` | own clock, not CSS transitions |
+| Reduce Motion | `accessibilityReduceMotion` | animator duration scale is 0 | `useReducedMotion` | `MediaQuery.disableAnimations` | `prefers-reduced-motion` |
+
+Names change between versions: look up the ones you use.
+
+## Names used in these notes
+
+The other files use short names from the Flutter starter. They stand for a behaviour; build it with what your
+framework has, under any name you like.
+
+| Name | Means |
+|---|---|
+| `Spring(clock, start, response, damping)` | A value that chases a target and can be interrupted |
+| `clock.after(s, f)`, `clock.run(f)` | Do something after animation time; do something each frame until it says stop |
+| `clock.hold(s, pace)` | Stop or slow all motion for a moment |
+| `Digits` | A number whose digits roll one by one |
+| `Island` | A message that comes from the top edge |
+| `Peeper` | A small character that looks over an edge |
+| `Pen.text`, `Pen.para`, `Pen.hit` | One line of text, text that wraps and grows, a touch area with a label |
+| `scene.type` | The user's text size, 1 when normal |
+
+## The spring as maths
+
+All numbers in this skill are *response* (about the seconds it takes) and *damping* (1 never overshoots). For APIs
+that want something else, with mass 1:
+
+`stiffness = (2*pi / response)^2`, `damping coefficient = 4*pi * damping / response`.
+For .4 and .85 that is 247 and 26.7. Compose wants the stiffness and the damping itself (.85).
+
+If nothing fits, this is exact for any step size, `x` position, `v` speed, `dt` seconds, for damping under 1:
+
+```
+w  = 2*pi / response          wd = w * sqrt(1 - damping^2)
+d  = x - target               b  = (v + damping*w*d) / wd
+e  = exp(-damping*w*dt)       c  = cos(wd*dt)    s = sin(wd*dt)
+off = e * (d*c + b*s)
+v   = -damping*w*off + e*wd*(b*c - d*s)
+x   = target + off
+```
+
+For damping 1: `b = v + w*d`, `e = exp(-w*dt)`, `off = (d + b*dt)*e`, `v = b*e - w*off`, `x = target + off`.
+
 ## Performance
 
-- **Sleep.** The clock stops when all springs have settled. Test it, as the starter
-  does. A screen that always redraws is hot and drains the battery.
-- **Avoid layers.** `Pen.group` (saveLayer), blur and large mask filters cost the
-  most. Use `fade` for simple shapes, and draw blurred things once into a picture.
-- **Do not build paths each frame** if they do not change. The art engine keeps
-  them; do the same in hand-written scenes with `static final`.
+- **Sleep.** Nothing redraws when nothing moves. Test it. A screen that always redraws is hot and drains the battery.
+- **Avoid layers.** Group opacity, blur and large masks cost the most. Draw blurred things once into a picture.
+- **Do not build paths each frame** if they do not change.
 - **Skip what cannot be seen**: off screen, or under .4% opacity.
-- **Cache complicated art** that only moves, as a `ui.Picture`, or as an image at
-  the largest size shown, not scaled up from a small one.
-- Judge speed on a real phone with `flutter run --profile`. The simulator and
-  debug builds say nothing about it. The budget is 8 ms a frame at 120 Hz.
+- **Redraw only what moves.** With components, keep the moving value out of the part that builds the page.
+- **Cache complicated art** that only moves, at the largest size shown, not scaled up from a small one.
+- Judge speed on a real phone in a release or profile build. The simulator and debug builds say nothing about it.
+  The budget is 8 ms a frame at 120 Hz.
 
 ## Accessibility and platform manners
 
-- Labels on everything touchable, values for what changes, 44 pt targets (the pen
-  enlarges small ones). When something covers the screen, stop registering what is
-  beneath it, or VoiceOver will read it.
-- Reduce Motion: springs lose their bounce by themselves; also drop hops, sways,
-  parallax and long flights. Keep fades: the user still needs to see what changed.
-- `Pen.text` does not grow with the user's text size. `Pen.para` wraps and grows; lay out
-  from the height it returns, and use `scene.type` for the rest. See "Text size" in
-  `design-system.md`. Use widgets where people read at length.
-- What a finger holds or slides needs `assist` in `Pen.hit`, which is what a screen
-  reader's double tap does; a dial needs `adjust`. A button that waits for something has
-  `enabled: false` and says what for.
-- Edge swipe goes back; sheets drag down; nothing essential sits only behind a
-  gesture. Respect safe areas. Consider dark mode, or say it is not covered.
-- Android: say in `canBack` when there is something to close, and Back comes to `back()`;
-  otherwise it leaves the app. Use its own system font.
-- An open `Sheet` clears the touch areas beneath it. Do the same for your own overlays:
-  `p.hits.clear()` before they are painted.
+- Labels on everything touchable, values for what changes, 44 pt targets. Ordinary components bring much of this;
+  on a canvas you add all of it. When something covers the screen, what is beneath it must not be read or touched.
+- Reduce Motion: no bounce, hops, sways, parallax or long flights. Keep fades: the user still needs to see what changed.
+- Text grows with the user's text size. Lay out from the height it has, not from a guess. See "Text size" in
+  `design-system.md`.
+- What a finger holds, slides or turns needs another way for a screen reader and a keyboard.
+- Edge swipe goes back; sheets drag down; nothing essential sits only behind a gesture. Respect safe areas.
+  Consider dark mode, or say it is not covered.
+- Android: Back closes what is on top, and leaves the app only when nothing is open. Use its own system font.
 
 ## Screens
 
-The canvas fits the width and shrinks if less than 700 pt of height remain, so it
-is centred on tablets. That is correct but plain; an app meant for iPad deserves
-its own layout. Test SE, a current iPhone, Pro Max and iPad.
-
-## Other frameworks
-
-The numbers, art rules and checks carry over. What to use:
-
-| | SwiftUI | React Native | Web |
-|---|---|---|---|
-| Springs | `.spring(response:dampingFraction:)`, same numbers | Reanimated `withSpring` with stiffness, damping | Motion, or the closed-form spring |
-| Drawing | `Canvas`, `Path` | Skia | Canvas, or SVG for a few pieces |
-| Finger speed | `DragGesture` `velocity` | Gesture Handler `velocityX` | pointer events, last 50 ms |
-| Exact frames | own clock in `TimelineView` | shared value for time | own clock, not CSS transitions |
-| Reduce Motion | `accessibilityReduceMotion` | `useReducedMotion` | `prefers-reduced-motion` |
-
-With mass 1: `stiffness = (2*pi / response)^2`, `damping = 4*pi * d / response`.
-For .4 and .85 that is 247 and 26.7.
+Test the smallest phone, a current one, the largest and a tablet. Scaling a phone layout up on a tablet is correct
+but plain; an app meant for tablets deserves its own layout.

@@ -1,6 +1,6 @@
 ---
 name: rendered-3d-objects
-description: Make small 3D objects - badges, medals, rewards, products, collectibles, tactile icons - that look like clay, enamel, wool or metal, turn under the finger, and run in a Flutter app as pre-rendered pictures instead of a 3D engine. Includes a renderer that needs only a C compiler and Python, eight example objects and a turntable widget. Use whenever someone wants a 3D badge, a trophy or product they can spin, a 360 view, an unlock or unboxing moment, a "claymorphic" or realistic object in an app, or shows a video with such objects, even if they do not say "3D render". Not for games, AR, or models the user must zoom into or change.
+description: Make small 3D objects - badges, medals, rewards, products, collectibles, tactile icons - that look like clay, enamel, wool or metal, turn under the finger, and run in any app or website as pre-rendered pictures instead of a 3D engine. Includes a renderer that needs only a C compiler and Python, eight example objects, and a ready turntable widget for Flutter. Use whenever someone wants a 3D badge, a trophy or product they can spin, a 360 view, an unlock or unboxing moment, a "claymorphic" or realistic object in an app, or shows a video with such objects, even if they do not say "3D render". Not for games, AR, or models the user must zoom into or change.
 ---
 
 # Rendered 3D objects
@@ -24,7 +24,8 @@ can take as long as it needs, and it costs the phone one image.
 
 1. **Decide the set.** One line per object: what it is, and why it belongs to this
    moment. Objects say something specific ("the lantern: ten nights with lights out
-   on time"), not "Badge 3". Choose 2 or 3 materials for the whole set.
+   on time"), not "Badge 3". If the
+   request does not name them, propose a list and ask before rendering: each one takes minutes. Choose 2 or 3 materials for the whole set.
 2. **Describe the first object** as a short `.h` file. Start from the nearest of
    `scripts/objects/`: `star` (metal), `lantern` (enamel and light), `sheep` (wool),
    `clock` (many parts), `mug` (pattern), `moon` (clay and knitting),
@@ -46,11 +47,25 @@ can take as long as it needs, and it costs the phone one image.
    scripts/turntable.py make my_object.h app/assets/objects/my_object.webp --size 480 --still 192
    ```
 
-5. **Put it in the app.** Copy `assets/turntable.dart` in. Then build the screen
+5. **Put it in the app.** The picture works in any framework; you choose how to show
+   it, see below. Then build the screen
    from `references/screens.md`: a shelf, a detail that turns, or an unlock.
 6. **Check** with the list at the end.
 
 ## In the app
+
+What `make` gives is one picture, a grid of all angles, so any framework can show it. The grid has
+`columns = ceil(sqrt(frames))` (6 for 36), frame 0 faces the viewer, and they run row by row. For a turn `t` (1 is once round):
+
+```
+i = floor(t * frames) mod frames      cell = image width / columns
+x = (i mod columns) * cell            y = floor(i / columns) * cell
+```
+
+Draw that cell: a clipped image, a canvas draw with a source rectangle, or `background-position` on the web. Drag:
+`t += dx / (2 * width shown)`, then let it coast. Add arrow keys, a label and steps for screen readers.
+
+In Flutter this is done already; copy `assets/turntable.dart`:
 
 ```dart
 final star = await Turntable.load('assets/objects/star.webp');   // when the detail opens
@@ -71,7 +86,7 @@ In a painter of your own, or in a `Stage` from `illustrated-motion-apps`, call
 - **Frame size is twice the size shown in points.** Shown at 240 pt: `--size 480`.
   On a 3x screen that is slightly soft, which nobody sees while it moves.
 - **36 frames for a finger, 24 for a decoration that only peeks round.** Under 24 the
-  steps show. Between two angles the widget lays
+  steps show. Between two angles, lay
   the next one over the current one, which stays **solid**, so a slow turn does not tick. Never fade
   one out while the other fades in: the object turns see-through. In a painter of your own,
   let it settle on a whole frame, where its edge is sharp.
@@ -82,7 +97,7 @@ In a painter of your own, or in a `Stage` from `illustrated-motion-apps`, call
 - **Say that it turns.** Swing it 20 degrees and back once when it opens. A hint in
   words is needed only if a test person misses it.
 - **A drag is never the only way**: arrow keys and screen reader steps are in the
-  widget. Next and previous need buttons too.
+  Flutter widget; elsewhere add them. Next and previous need buttons too.
 - **Ground it.** A soft ellipse under a standing object, further down and paler under
   a floating one. An object without a shadow is a cut-out.
 - **Quiet surroundings.** One flat colour behind it, one title, one fact, one button.

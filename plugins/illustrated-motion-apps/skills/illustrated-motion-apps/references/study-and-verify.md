@@ -56,7 +56,7 @@ holding on.
 
 ## Replay the same touches
 
-In `lib/script.dart` write each touch as (frame, x, y), frames as in the video.
+In a script of touches (`lib/script.dart` in the Flutter starter) write each one as (frame, x, y), frames as in the video.
 Work out positions from what the content does, as it follows the finger exactly.
 The release speed decides the rest: match the last 3 or 4 points with most care.
 

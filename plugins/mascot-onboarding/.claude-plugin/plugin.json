@@ -1,7 +1,7 @@
 {
   "name": "mascot-onboarding",
   "version": "0.1.0",
-  "description": "Design and build a first-run flow led by a character: what to ask and in which order, the words, permissions, consent, account and paywall, with a working Flutter example.",
+  "description": "Design and build a first-run flow led by a character: what to ask and in which order, the words, permissions, consent, account and paywall. Any framework, with a Flutter example.",
   "author": { "name": "Tomiwa Idowu", "url": "https://github.com/cscoderr" },
   "homepage": "https://github.com/cscoderr/skills",
   "repository": "https://github.com/cscoderr/skills",

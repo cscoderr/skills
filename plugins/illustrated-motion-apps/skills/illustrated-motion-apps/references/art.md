@@ -100,21 +100,20 @@ better, 3:1 for large text; art may be softer.
 
 ## Type
 
-Use the real system font. `Pen.text` picks SF Pro Text below 20 pt and Display
-above, and adds Apple's tracking, which Flutter leaves out. Do not bundle Apple's
+Use the real system font. On Apple's phones that is SF Pro Text below 20 pt and Display
+above, each with its own tracking. Native text does this by itself; on a canvas or in Flutter add it
+(`Pen.text` in the Flutter starter does). Do not bundle Apple's
 font files; its licence does not allow shipping them. For a rounded face, ask the
 system for it at run time, or bundle an open font such as Nunito.
 
-Position text by its baseline. Use `tabular: true` for numbers that change.
+On a canvas position text by its baseline. Use tabular figures for numbers that change.
 Uppercase labels need extra tracking, large bold titles less.
 
 ## Checking
 
-Render the sheet and look at it, large and small, after each drawing:
-
-```
-OUT=/tmp/art flutter test tool/art_sheet_test.dart
-```
+Render a sheet of all drawings and look at it, large (about 600 px) and small (40 px), on light and dark, after
+each drawing. Any way to make a picture from code will do: a preview, a snapshot test, a page in the browser. In the
+Flutter starter it is `OUT=/tmp/art flutter test tool/art_sheet_test.dart`.
 
 Ask: does each read at 40 px? Do they look like one hand? Any gaps, kinks or
 slivers? Is the face centred in its body? Two or three rounds are normal; the

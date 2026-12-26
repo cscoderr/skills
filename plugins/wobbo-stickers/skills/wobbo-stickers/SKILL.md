@@ -39,7 +39,9 @@ Sticker('battery', inputs: {'charge': 40})     // needs wobbo 0.2.0
   a tap, screen readers skip it.
 - For a tour, a dialog, an empty page, a password field or a recap, use the
   package's own part (`showTour`, `showStickerDialog`, `StickerEmpty`,
-  `PeekingPassword`, `showRecap`) before building one.
+  `PeekingPassword`, `showRecap`) before building one. `showRecap` only gives the
+  pages: which facts they tell comes from this app and from what this user did, so
+  build the list each time and leave out what has nothing to say.
 
 ## Draw
 

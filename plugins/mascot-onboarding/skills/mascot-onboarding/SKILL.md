@@ -1,6 +1,6 @@
 ---
 name: mascot-onboarding
-description: Design, write and build the first-run flow of a mobile app as a short conversation with a character - welcome, a thing to try, questions with playful inputs, permission requests, AI consent, account, paywall and the first result. Covers order, copy, screen layout, motion, store rules and accessibility, with a working Flutter example. Use whenever someone wants onboarding, a welcome or sign-up flow, a goal picker, a quiz that personalises an app, a paywall or trial screen, or a notification or location prompt; or says people drop off in onboarding, that it is boring, too long or looks like a form, even if they never mention a mascot.
+description: Design, write and build the first-run flow of a mobile app as a short conversation with a character - welcome, a thing to try, questions with playful inputs, permission requests, AI consent, account, paywall and the first result. Covers order, copy, screen layout, motion, store rules and accessibility, in any framework, with an optional Flutter example. Use whenever someone wants onboarding, a welcome or sign-up flow, a goal picker, a quiz that personalises an app, a paywall or trial screen, or a notification or location prompt; or says people drop off in onboarding, that it is boring, too long or looks like a form, even if they never mention a mascot.
 ---
 
 # Mascot onboarding
@@ -13,7 +13,9 @@ The character does not make a long form short. Cut first, then make it charming.
 
 ## Start with four answers
 
-Find these in the app or the request. Ask only what cannot be found.
+Find these in the app or the request. **Ask the owner, in one go, about what cannot be found**; do not guess about
+account, payment, or personal questions such as weight, age or gender. Offer choices with your recommendation
+first, and say which defaults you took for the rest.
 
 1. **The first result**: what does the user hold at the end, made from their answers? A
    plan, a first card, a filled home screen. If there is none, there is no reason to ask
@@ -50,11 +52,12 @@ Details, with what to do on each screen: `references/flow.md`. Words:
 
 ## Build
 
-- In Flutter, start from `assets/onboarding.dart`: a complete flow with a character, a
-  dial, choices, a permission step and a result, in one file. It runs on the starter of
-  the `illustrated-motion-apps` skill, which has the springs, buttons and dial it uses.
-- With plain widgets or another framework, keep the state shape of that file: a list of
-  steps, one `answers` object, and views that read from it.
+- **You choose** the framework and its components: those of the project, or what the user wants. The flow, the words
+  and the rules are the same in all of them.
+- Keep this shape of state anywhere: a list of steps, one `answers` object, and views that read from it.
+- Optional example: `assets/onboarding.dart`, a complete flow in Flutter with a character, a dial, choices, a
+  permission step and a result. It runs on the starter of the `illustrated-motion-apps` skill. In another framework
+  read it for the behaviour, not for the code.
 - Keep **one character on one stage** for the whole flow, and move it between steps. Do
   not put a new picture on every page: that is a slideshow.
 - Text the user types belongs in a real text field, never on a drawn keyboard.

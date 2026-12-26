@@ -5,7 +5,7 @@ iPhone and Android, conflicts and decisions, text size, right to left, checking.
 
 A base to start from when the project has no design system of its own. If it has one, that
 one wins; use this to find what is missing. The code is `lib/core/kit.dart` (values) and
-`lib/shared/widgets/controls.dart` (controls) in the starter.
+`lib/shared/widgets/controls.dart` (controls) in the Flutter starter; in another framework, make the same list in its own theme.
 
 Where numbers come from: **m** measured in finished apps on a 402 pt wide screen, **g** from
 Apple's, Google's or W3C's guidelines, **d** a decision of this skill between them.
@@ -166,7 +166,7 @@ the list beside the detail and the tabs in a rail.
 ## Right to left
 
 The canvas stage draws left to right. For Arabic or Hebrew mirror positions yourself, and
-use widgets for text. Mirror: order, back arrow, progress, direction of travel, dials. Do
+use the framework's own text there. Mirror: order, back arrow, progress, direction of travel, dials. Do
 not mirror: numbers, clocks, media controls, faces, logos. One reference is a full Arabic
 app and does exactly this; the starter does not do it for you, so say so when it matters.
 

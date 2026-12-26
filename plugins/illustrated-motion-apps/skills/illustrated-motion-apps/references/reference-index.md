@@ -74,6 +74,9 @@ app's experience:
 | Coins for steps, distance in km | Should be km, coins per km | One unit |
 | Seven day characters in seven colours | "All look the same" | Different silhouettes |
 | Recap with the layout of the week page | Boring | A recap has its own compositions |
+| Recap with the same five screens every week | "I hope it is not constant" | Facts from this app, chosen by what this week has to tell |
+| A recap taken as part of every app | "Not all apps need a recap" | Decide first whether the app earns one |
+| Choices about the product made by guessing | "It can also ask, so it doesn't guess" | One short round of questions before the screens |
 | Random look in one frame | Should move | Reels that stop in turn |
 | Names from one people only | Not wanted | Neutral names, clothes from several |
 | Pages with all drawing in them | Hard to read | Named parts |

@@ -1,6 +1,6 @@
 # A whole app
 
-Contents: what this is based on, a tool and not a game, choosing screens, layers, one gesture each, naming places,
+Contents: what this is based on, asking first, a tool and not a game, choosing screens, layers, one gesture each, naming places,
 the character as the user, showing instead of telling, rewards, looking back, random looks,
 settings, goals and plans, body and food, order of work, checking.
 
@@ -11,6 +11,38 @@ tummy fills with the day. It went through many rounds with
 its owner, who sent back what looked plain, unclear or repeated. The rules here are what those
 rounds changed. They come from one app and one demanding eye, **not from tests with users**;
 where a rule is only a guess it says so.
+
+## Ask first, do not guess
+
+Some things about an app only its owner knows. A guess there costs a rebuild: Nom got a house, a game-like
+look and names from one people, all guessed, all sent back. Ask **once, before the table of screens**.
+
+1. Read the request and the project first. Never ask what is already answered there.
+2. Pick the **three or four** open questions from this table whose answer changes the most. Leave the rest at the default.
+3. Give two to four choices for each, your recommendation first with a reason, and always "you decide". Use the
+   question tool if there is one.
+4. Then build. List every default you took in one short line each, so it can be corrected.
+
+| Ask | When | Default if they leave it to you |
+|---|---|---|
+| Who uses it, and the one thing they open it for | Always, unless clear | None: this one has to be answered |
+| How playful: calm tool, friendly tool, or full of character | Always, unless shown by a reference | Friendly tool |
+| A mascot, a subtle one, or none | Nobody mentioned one | Subtle, in one or two places |
+| Which screens, from your proposed list | A whole app | The daily ones, and settings |
+| A recap (week, month, year), or none | People record something repeatedly | None |
+| Rewards: none, small ones, coins to spend | It is about a habit | None |
+| Account and login, or everything on the phone | Anything is saved | On the phone |
+| Free, or paid, and what is paid for | It is for release | Free, no paywall |
+| Personal questions in onboarding (weight, age, gender) | A plan depends on them | Only what the sum needs, each can be skipped |
+| Languages, countries, clothes and names | People or places are drawn | Neutral, and say so |
+| Name, colours, logo that exist already | They have a brand | Own proposal |
+| Framework and platforms | A new project, and nothing hints at it | None: ask |
+
+- Do not ask about craft: springs, corners, file names, spacing. That is your job.
+- Later, ask again only when something new turns up that would be hard to undo or costs money, or when two
+  things they asked for contradict each other. Not at every step.
+- If nobody can answer (a scheduled or automatic run), take the defaults, choose the smaller version, and put
+  the open questions at the top of the report.
 
 ## A tool, not a game
 
@@ -63,7 +95,7 @@ ask of each one what a person learns from it that a row would not tell them.
 | Add | Find any food | Slide a shelf | Small, looks over the top edge |
 | Progress | Review the week | Tap a day | Faces on the bars, one shape for each day |
 | Activity | Add a walk | Swipe the planet in its card | Walks on it |
-| Week in review | The week in six facts | Swipe up | Only on the last card |
+| Week in review | What was special about this week | Swipe up | Only on the last card |
 
 Rare things (weight, fasting) are tiles on the page they belong to. An earlier version kept them in a
 house with rooms, which nobody asked for and which had to be explained.
@@ -144,22 +176,69 @@ Test: read only the labels aloud. If a stranger cannot say what each does, renam
 
 ## Looking back
 
-One fact to a screen, in the colour that fact has elsewhere, filling the screen. Nom has six: the total, the
-most eaten food, the best day, where the energy came from, walks and water, and a card with all of it.
+**Most apps do not need a recap. Leave it out unless the app earns one.** It fits when all three are true:
+
+- people record something **again and again** (sleep, food, training, spending, words, pages);
+- a week of it says something that one entry does not;
+- they would look back at it without being asked.
+
+It does not fit a tool used once in a while, a shop, a booking, a chat, a converter, a map, a game with its own
+score, or anything where looking back is unwelcome (illness, debt, grief) unless the user asks for it. There, a
+plain history list or one line on the main screen ("3 orders this month") does the job. If it is unclear, ask
+the owner; without an answer, leave it out and mention it as a possible addition. Never add one because Nom or Nod has it.
+
+When it does fit: a recap is **not a set of screens to copy**. It is made twice: once for the app, from what that app records,
+and again every week, from what the person did. If two apps, or two weeks, could swap recaps without anyone
+noticing, it is wrong.
+
+**1. For the app: find its facts.** List what the app stores, then ask of each what a user would tell a friend.
+Write 6 to 9 candidates in a table before drawing anything:
+
+| Fact | Only if | Picture, made of the app's own things |
+|---|---|---|
+
+Look for: a total people can feel ("1.8 whole days"), a record, a change against last time, a habit or a
+pattern, a favourite, something earned, a feeling. A few starts, to think from and not to paste:
+
+| App | Facts worth telling | Pictures to make from |
+|---|---|---|
+| Sleep | Hours, longest night, how steady the bedtime was | Moons as full as each night, arcs on a clock |
+| Spending | Where most went, a day with nothing spent, saved against last month | Receipts, coins, the shop itself |
+| Gym | Weight lifted in all, a new best, the muscle that was left out | Plates on a bar, a body that lights up |
+| Language | Words that stuck, the one that never does, minutes spoken | The words themselves, very large |
+| Reading | Pages, where people stopped, the quote they saved | Spines on a shelf |
+
+**2. For the week: choose among them.** Give each fact a small rule for how much it has to say, and show the
+best three or four between an opening and a closing card. Sort by that, so weeks differ in length and order.
+
+```
+worth(change) = 0 if under 15 minutes, else 40 + minutes
+worth(gift)   = 76 if something was earned, else 0
+```
+
+- A fact with nothing to say is left out. No "0 workouts", no "longest night" when all were the same.
+- The words follow the numbers: "Always within 20 min" or "1 h 10 between early and late", never one fixed line.
+- The card that opens it names this week's best fact, not "Your recap is ready".
+- Compare only with a week that has enough in it. Draw bars from zero, in true proportion.
+- The closing card has rows only for what was told. It must make sense as a picture on its own.
+- Too little recorded (say under three entries): do not offer it.
+- "Best" means closest to the goal, never the lowest, and today does not count until it is over.
+
+**3. On screen.** One fact to a screen, in the colour it has elsewhere, filling the screen.
 
 - **The fact is the picture**: a huge number or name, one line under it, one object. No scene around it.
-- Change the *composition* each time (pile, single object, chart, stacked blocks, two halves, card), or it
-  is one slide six times.
+- Change the *composition* each time (pile, single object, chart, blocks, two halves, card), or it is one slide
+  several times. This holds for a second app too: do not reuse the first one's set.
 - The user swipes; nothing advances by itself. Each screen slides over the one before, which moves at a
-  third of the speed and darkens a little. Bars at the top say how far; a cross closes at any point.
+  third of the speed and darkens a little. Bars at the top, as many as there are screens; a cross closes at any point.
 - It opens out of its card and closes into it.
-- "Best" means closest to the goal, never the lowest, and today does not count until it is over.
-- End on one card that makes sense as a picture on its own.
 
-Tried first and thrown away: slides with the layout of the week page ("boring"), then a submarine to steer
-through the week ("a game"). A recap is allowed to be loud, but it still only has facts to tell.
+**4. Test it with weeks, not with one week**: quiet, steady, better than before, worse than before, first week ever.
+Check that the lists of screens differ, and draw every kind of screen once at large text.
 
-Offer it only when there is enough to tell (Nom: three things eaten this week).
+Tried first and thrown away: slides with the layout of the week page ("boring"), a submarine to steer
+through the week ("a game"), and the same five screens every week ("I hope it is not constant").
+A recap is allowed to be loud, but it still only has facts to tell.
 
 ## Random looks
 
@@ -210,7 +289,7 @@ app for release needs a professional to look at them.
 
 ## Order of work
 
-1. The table of screens above, agreed with the user. 2. The daily screen to full quality, alone.
+1. The questions under "Ask first", then the table of screens, agreed with the user. 2. The daily screen to full quality, alone.
 **Do the glance test here**, before anything is built on top.
 3. The character, still and small. 4. The other tabs. 5. Onboarding, last, since it uses parts of
 all. 6. The rare pages. 7. Settings. After each: pictures at two sizes, tests, a real touch.
@@ -220,6 +299,7 @@ finished pages afterwards broke four things.
 
 ## Checking
 
+- [ ] The open questions were asked once, and every default that was taken is in the report
 - [ ] Every screen has its own line in the table; no two feel the same
 - [ ] Two seconds of the first screen, with the character covered, say what the app is for
 - [ ] The main job takes taps only, and its button names the result
@@ -229,5 +309,6 @@ finished pages afterwards broke four things.
 - [ ] The silhouettes in the cast differ
 - [ ] Undo gives the right number for food, coins and distance
 - [ ] The goal leads to something to do, and that shows again after onboarding
+- [ ] There is a recap only if the app earns one; then two different weeks give two different recaps, and none of it could belong to another app
 - [ ] Nothing praises eating less
 - [ ] What is pretend (accounts, sensors, reminders) is listed in the report

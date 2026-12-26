@@ -4,7 +4,7 @@ Agent skills for building polished apps with Claude.
 
 | Skill | Description |
 |---|---|
-| [illustrated-motion-apps](plugins/illustrated-motion-apps/skills/illustrated-motion-apps/SKILL.md) | Illustrated, gesture-driven app screens with spring animation, checked frame by frame. Flutter first |
+| [illustrated-motion-apps](plugins/illustrated-motion-apps/skills/illustrated-motion-apps/SKILL.md) | Illustrated, gesture-driven app screens with spring animation, checked frame by frame. Any framework |
 | [wobbo-stickers](plugins/wobbo-stickers/skills/wobbo-stickers/SKILL.md) | Animated stickers and mascots for Flutter, drawn as text with [wobbo](https://pub.dev/packages/wobbo) |
 | [mascot-onboarding](plugins/mascot-onboarding/skills/mascot-onboarding/SKILL.md) | First-run flows led by a character: what to ask, the words, permissions, account and paywall |
 | [rendered-3d-objects](plugins/rendered-3d-objects/skills/rendered-3d-objects/SKILL.md) | 3D badges, rewards and products that turn under the finger, without a 3D engine |
@@ -24,7 +24,7 @@ Use it to:
 It includes:
 
 - a method, from the still picture to touch, choreography and checking
-- a Flutter starter app with a spring engine, a drawing format, scripted touches and tests
+- an optional Flutter starter app with a spring engine, a drawing format, scripted touches and tests
 - scripts that split a video into frames, measure its motion and compare it with your app
 - reference notes on whole apps, use cases, a design system, motion, art, architecture and verification
 
@@ -49,14 +49,14 @@ Describe what you want. The skill loads by itself when it fits:
 
 > This carousel feels stiff when I let go. Find out why and fix it.
 
-> Recreate the interaction in recording.mp4 in Flutter.
+> Recreate the interaction in recording.mp4 in SwiftUI.
 
 ### Requirements
 
-- Flutter, for the starter app
+- Flutter, only if you want the starter app
 - macOS for the scripts, with ffmpeg and Python 3 (numpy, OpenCV) for studying videos, and Xcode for capturing from the iOS Simulator
 
-The notes on motion and art also apply to SwiftUI, React Native and web.
+The skill does not choose your framework or your components. It leaves that to the agent and your project: SwiftUI, Jetpack Compose, React Native, Flutter or web.
 
 ## wobbo-stickers
 
@@ -88,7 +88,7 @@ Copy the folder [`plugins/wobbo-stickers/skills/wobbo-stickers`](plugins/wobbo-s
 
 ## mascot-onboarding
 
-Plans, writes and builds the first minutes of an app as a talk with a character. The Flutter example runs on the starter from `illustrated-motion-apps`.
+Plans, writes and builds the first minutes of an app as a talk with a character. It works for any framework. The optional Flutter example runs on the starter from `illustrated-motion-apps`.
 
 ```
 /plugin install mascot-onboarding@cscoderr
@@ -98,7 +98,7 @@ Plans, writes and builds the first minutes of an app as a talk with a character.
 
 ## rendered-3d-objects
 
-Renders an object from 36 angles into one picture, and shows the angle that matches the finger. Needs a C compiler and Python 3.
+Renders an object from 36 angles into one picture, and shows the angle that matches the finger, in any framework. A Flutter widget is included. Needs a C compiler and Python 3.
 
 ```
 /plugin install rendered-3d-objects@cscoderr
