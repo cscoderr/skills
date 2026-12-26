@@ -13,6 +13,15 @@ class Clock extends ChangeNotifier {
   double now = 0;
   bool reduceMotion = false;
 
+  double _pace = 1, _held = 0;
+
+  /// Slows everything down for [seconds] of real time. 0 is a freeze frame.
+  void hold(double seconds, [double pace = 0]) {
+    if (reduceMotion) return;
+    _pace = pace;
+    _held = seconds;
+  }
+
   /// Called every step, before the springs move. For flicks and custom motion.
   void Function(double dt)? onStep;
 
@@ -21,6 +30,7 @@ class Clock extends ChangeNotifier {
 
   final List<Spring> _springs = [];
   final List<(double, VoidCallback)> _timers = [];
+  final List<bool Function(double dt)> _runs = [];
   Ticker? _ticker;
   Timer? _alarm;
   Duration? _last;
@@ -38,15 +48,22 @@ class Clock extends ChangeNotifier {
     _last = t;
     // After a stall, carry on from where things were rather than jumping.
     step(dt.clamp(0, 1 / 20));
-    if (_springs.every((s) => s.settled) && !ambient()) _sleep();
+    if (_springs.every((s) => s.settled) && _runs.isEmpty && !ambient()) _sleep();
   }
 
   void step(double dt) {
+    if (_held > 0) {
+      _held -= dt;
+      dt *= _pace;
+    }
     now += dt;
     for (final due in [..._timers.where((e) => e.$1 <= now)]) {
       if (_timers.remove(due)) due.$2();
     }
     onStep?.call(dt);
+    for (final f in [..._runs]) {
+      if (!f(dt)) _runs.remove(f);
+    }
     for (final s in [..._springs]) {
       s._step(dt);
     }
@@ -57,6 +74,13 @@ class Clock extends ChangeNotifier {
   /// (A plain Timer or Future.delayed would not.)
   void after(double seconds, VoidCallback f) {
     _timers.add((now + seconds, f));
+    wake();
+  }
+
+  /// Calls [f] on every step until it returns false. For what is not a spring:
+  /// a hold that fills up, a slow turn.
+  void run(bool Function(double dt) f) {
+    _runs.add(f);
     wake();
   }
 
@@ -87,6 +111,9 @@ class Clock extends ChangeNotifier {
   void dispose() {
     _alarm?.cancel();
     _ticker?.dispose();
+    // Something that was loading may still call back: nothing to wake then.
+    _ticker = null;
+    _timers.clear();
     super.dispose();
   }
 }

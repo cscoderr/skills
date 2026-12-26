@@ -1,6 +1,7 @@
 import 'dart:math' as m;
 
 import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'motion.dart';
@@ -25,6 +26,9 @@ abstract class Scene {
   double height = 874;
   EdgeInsets safe = const EdgeInsets.only(top: 62, bottom: 34);
 
+  /// The text size chosen in the system settings, 1 when normal.
+  double type = 1;
+
   /// Set while a replay drives the scene, to silence haptics and idle chance.
   bool replaying = false;
 
@@ -34,11 +38,15 @@ abstract class Scene {
   /// Return true while non-spring motion (a glide, a counter) needs frames.
   bool get gliding => false;
 
-  /// The left-edge swipe. Return false when there is nothing to go back to.
+  /// True while there is something for [back] to close, so that Android's back
+  /// gesture comes here first and leaves the app only when this is false.
+  bool get canBack => false;
+
+  /// The left-edge swipe, and Back on Android. Return false when there is nothing to go back to.
   bool back() => false;
 
   void render(Canvas c) {
-    final p = Pen(c);
+    final p = Pen(c, type: type);
     paint(p);
     hits = p.hits;
   }
@@ -135,22 +143,36 @@ class Stage extends StatefulWidget {
   State<Stage> createState() => StageState();
 }
 
-class StageState extends State<Stage> with SingleTickerProviderStateMixin {
+class StageState extends State<Stage> with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   final clock = Clock();
   late final Scene scene = widget.create(clock);
   final _spoken = ValueNotifier<List<Hit>>(const []);
   String _signature = '';
   double scale = 1, inset = 0, _checked = -1;
+  bool _holdsBack = false;
 
   @override
   void initState() {
     super.initState();
     clock.addListener(_speak);
+    clock.addListener(_claimBack);
+    WidgetsBinding.instance.addObserver(this);
     clock.attach(this);
   }
 
   @override
+  Future<bool> didPopRoute() async => scene.canBack && scene.back();
+
+  /// Tells Android whether Back is for the app or for the system.
+  void _claimBack() {
+    if (scene.canBack == _holdsBack) return;
+    _holdsBack = scene.canBack;
+    SystemNavigator.setFrameworkHandlesBack(_holdsBack);
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     clock.dispose();
     _spoken.dispose();
     super.dispose();
@@ -164,7 +186,7 @@ class StageState extends State<Stage> with SingleTickerProviderStateMixin {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final v = [for (final h in scene.hits) if (h.label != null) h];
-      final sig = [for (final h in v) '${h.label}|${h.value}|${h.selected}|${h.rect.left.round()}|${h.rect.top.round()}'].join(';');
+      final sig = [for (final h in v) '${h.label}|${h.value}|${h.selected}|${h.enabled}|${h.rect.left.round()}|${h.rect.top.round()}'].join(';');
       if (sig == _signature) return;
       _signature = sig;
       _spoken.value = v;
@@ -186,7 +208,8 @@ class StageState extends State<Stage> with SingleTickerProviderStateMixin {
     clock.reduceMotion = mq.disableAnimations;
     scene
       ..height = size.height / scale
-      ..safe = mq.padding / scale;
+      ..safe = mq.padding / scale
+      ..type = mq.textScaler.scale(17) / 17;
     clock.wake();
     return Directionality(
       textDirection: TextDirection.ltr,
@@ -209,9 +232,15 @@ class StageState extends State<Stage> with SingleTickerProviderStateMixin {
                       container: true,
                       label: h.label,
                       value: h.value,
-                      button: h.tap != null,
+                      button: h.tap != null || h.assist != null,
+                      enabled: h.enabled ? null : false,
                       selected: h.selected ? true : null,
-                      onTap: h.tap,
+                      slider: h.adjust != null ? true : null,
+                      onTap: h.enabled ? h.assist ?? h.tap : null,
+                      increasedValue: h.adjust == null ? null : h.after?.call(1) ?? h.value,
+                      decreasedValue: h.adjust == null ? null : h.after?.call(-1) ?? h.value,
+                      onIncrease: h.adjust == null ? null : () => h.adjust!(1),
+                      onDecrease: h.adjust == null ? null : () => h.adjust!(-1),
                       child: const SizedBox.expand(),
                     ),
                   ),

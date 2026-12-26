@@ -1,0 +1,10 @@
+{
+  "name": "rendered-3d-objects",
+  "version": "0.1.0",
+  "description": "Make 3D objects that can be turned with a finger, such as badges, rewards and products, and put them in any app as rendered pictures, with a ready Flutter widget. No Blender needed.",
+  "author": { "name": "Tomiwa Idowu", "url": "https://github.com/cscoderr" },
+  "homepage": "https://github.com/cscoderr/skills",
+  "repository": "https://github.com/cscoderr/skills",
+  "license": "MIT",
+  "keywords": ["flutter", "3d", "turntable", "badges", "rewards", "rendering"]
+}

@@ -3,10 +3,10 @@ import 'dart:math' as m;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import 'stage/art.dart';
-import 'stage/motion.dart';
-import 'stage/pen.dart';
-import 'stage/stage.dart';
+import 'core/art.dart';
+import 'core/motion.dart';
+import 'core/pen.dart';
+import 'core/stage.dart';
 
 /// A sample to replace: three critters to flick between, pet and feed.
 /// It shows one example of each technique the skill describes.
@@ -91,6 +91,9 @@ class App extends Scene {
     _buzz(HapticFeedback.selectionClick);
     sheet.to(open ? 1 : 0);
   }
+
+  @override
+  bool get canBack => sheetOpen;
 
   @override
   bool back() {

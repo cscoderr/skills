@@ -6,7 +6,22 @@
     {
       "name": "illustrated-motion-apps",
       "source": "./plugins/illustrated-motion-apps",
-      "description": "Build illustrated, gesture-driven app screens with spring animation, and check them frame by frame. Flutter first."
+      "description": "Build illustrated, gesture-driven app screens with spring animation, and check them frame by frame. Works with any framework; optional Flutter starter."
+    },
+    {
+      "name": "wobbo-stickers",
+      "source": "./plugins/wobbo-stickers",
+      "description": "Draw animated stickers and mascots as text with the wobbo package, look at them, and put them in a Flutter app."
+    },
+    {
+      "name": "mascot-onboarding",
+      "source": "./plugins/mascot-onboarding",
+      "description": "Design and build a first-run flow led by a character: questions, words, permissions, account and paywall. Any framework, with a Flutter example."
+    },
+    {
+      "name": "rendered-3d-objects",
+      "source": "./plugins/rendered-3d-objects",
+      "description": "Make 3D badges, rewards and products that turn under the finger, and put them in any app as rendered pictures, with a ready Flutter widget. No Blender needed."
     }
   ]
 }
