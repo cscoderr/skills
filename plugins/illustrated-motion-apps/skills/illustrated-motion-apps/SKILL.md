@@ -6,8 +6,8 @@ description: Build playful, illustrated, gesture-driven mobile apps and screens 
 # Illustrated motion apps
 
 This is a way of building screens where the drawing, the motion and the touch
-feel like one thing, in whatever framework the app uses. It comes from four apps (a social leaderboard matched to
-a video frame by frame, an illustrated day planner, and a calorie app and a habit tracker taken
+feel like one thing, in whatever framework the app uses. It comes from five apps (a social leaderboard matched to
+a video frame by frame, an illustrated day planner, and a calorie app, a habit tracker and a practice crypto wallet taken
 through many rounds of criticism) and from 19 studied recordings of other people's work.
 
 The mascot is optional. The method is for any screen where objects are touched; without a
@@ -54,7 +54,7 @@ from the project, the request and what the team knows. Decide these three and sa
 Then keep that choice. Do not bring in a second way of doing things because an example here does it differently.
 
 If the choice is Flutter, there is a ready starter: read `references/flutter.md`. It is one way to build this,
-with everything on one canvas, not the required one. Otherwise carry over the numbers, the art rules and the checks;
+with everything on one canvas, not the required one. If it is React Native, read `references/react-native.md`. Otherwise carry over the numbers, the art rules and the checks;
 `references/architecture.md` says what to use for each, and has the spring as plain maths.
 
 ## Before drawing (new designs)
@@ -106,6 +106,7 @@ The rules that matter most, each learned from a real bug:
 - Split early: state and motion apart from drawing, a page that only lists named parts, and one file
   per part. Whoever opens the page should read what is on it. See `references/architecture.md`.
 - Never teach a gesture with a grey button. Show the gesture; bring the button when it works.
+- What is hidden must not take touches. Something at opacity 0 still does.
 - Name places by what they are for. The picture may be a metaphor, the label may not.
 
 ## Verify
@@ -118,13 +119,15 @@ Reading the code does not tell you how it looks. Do all of these:
 2. Look at frames of every transition, 1 to 3 frames apart, not only the ends.
    `scripts/capture.sh` takes them from the iOS simulator for any framework; drawing
    them in a test is quicker where the framework allows it.
-3. For a recreation, compare with `scripts/sheet.py` and measure with
+3. **Every page and state on one sheet**, side by side. The plain page, and the two that look the same, only show there. See "No plain page"
+   in `references/whole-app.md`.
+4. For a recreation, compare with `scripts/sheet.py` and measure with
    `scripts/align.py`. See `references/study-and-verify.md`.
-4. Use the app by hand with real touches: flick hard past every edge, tap things
+5. Use the app by hand with real touches: flick hard past every edge, tap things
    mid-flight, open two things at once, go back halfway. In the leaderboard this
    found a blank map and overlapping objects that every scripted replay missed.
    The simpod skill can drive the simulator if it is available; a UI test works too.
-5. Install the **normal** build at the end. A demo build left on the device looks
+6. Install the **normal** build at the end. A demo build left on the device looks
    like a broken app to whoever opens it.
 
 If something could not be checked, say which thing and why.
@@ -142,13 +145,14 @@ Keep it short, and separate what is known from what is assumed:
 - First run, questions, permissions, paywall: `mascot-onboarding`.
 - Objects that turn in 3D: `rendered-3d-objects`.
 - One reusable sticker or mascot in a Flutter app: `wobbo-stickers`.
+- A film of the finished app: `product-demo-film`.
 
 Use them if they are installed; otherwise do the simple version and say what is missing.
 
 ## Reference files
 
-- `references/whole-app.md`: what to ask the owner first, looking like a tool and not a game, choosing screens, layers, gestures, naming, rewards, recaps (only for apps that earn one), settings and privacy, the page that makes a thing, and
-  care with weight and food.
+- `references/whole-app.md`: what to ask the owner first, looking like a tool and not a game, no plain page, choosing screens, layers, gestures, naming, rewards, recaps (only for apps that earn one), settings and privacy, the page that makes a thing,
+  money and trust, and care with weight and food.
 - `references/use-cases.md`: kinds of screens, how each is built, numbers, usual mistakes.
 - `references/design-system.md`: colour, type, space, components, states, iPhone and Android, conflicts
   between guidelines.
@@ -160,5 +164,6 @@ Use them if they are installed; otherwise do the simple version and say what is 
 - `references/architecture.md`: the principles in any framework, what to use in each, the spring as maths,
   performance, accessibility, platform manners, screen sizes.
 - `references/flutter.md`: the optional Flutter starter, its files, its canvas engine and its commands.
+- `references/react-native.md`: springs, styles, pages that open, trays, piles and the web build in React Native.
 - `references/study-and-verify.md`: taking a video apart, measuring motion,
-  comparing frames, scripts and their traps.
+  comparing frames, filming the finished app, scripts and their traps.

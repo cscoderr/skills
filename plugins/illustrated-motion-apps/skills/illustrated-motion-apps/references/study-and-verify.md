@@ -119,6 +119,10 @@ time their own copy of the project, or they delete each other's files.
   and finished them all, and the card looked odd at once. Draw the finished, the empty and the overfull day too.
 - **Text that fits in one font.** A line that just fits can wrap with another font, a longer month or larger text, and
   push down what is below it. Test that the thing under the finger stays where it is.
+- **Two checks on one picture.** Look at every page together on one sheet as well as each alone; only the sheet shows that a page is plain or
+  that two are the same.
+- **A press that lands on something else.** A row under the tab bar opened the wrong tab, and an invisible bar took the taps of a button.
+  Before a scripted press, ask what is on top at that point.
 - **Waiting a fixed time on a device.** A slow build makes it fail for no reason. Wait until the thing is there,
   with a limit.
 - **Someone else's data on the device.** The owner may be using the app while you work. Test on a simulator of its
@@ -135,6 +139,13 @@ no headlines and no music. The strongest recordings studied do it this way (numb
 - Go through it as a new user would: first screen, questions with their dials, typing, then each page once.
 - Play it 1.2 to 1.3 times quicker by stepping the clock further each frame. Springs keep their shape.
 - Touches are a pale grey dot, shown only while the finger is down.
-- **Take the sound from the haptics.** The app already says when something clicks, lands or is eaten. Write down
-  every call with its time, give each kind a short quiet sound, and nothing has to be placed by hand.
+- **Sound: one recorded button click, very quiet, or none.** Put it on the touches and nowhere else. Chimes, coins and whooshes made a wallet
+  sound "like a game app"; taps, buzzes and thumps made from sums were called worse. You cannot hear it: offer two or three real clicks and
+  let the owner choose.
+- **Take it twice** and compare all frames. With a clock of your own both are the same, so a frame that differs is a fault. One film had a
+  piece of another page in a single frame, which looking at pictures of it had missed.
+- For posting, cut a second film of about 30 s that **opens on the best moment**, not on the sign-up. Feeds play without sound, so the
+  text of the post says what the app is.
 - Draw a status bar whose colour follows the page behind it.
+
+The `product-demo-film` skill has a recorder that does all of this for a web build, if it is installed.

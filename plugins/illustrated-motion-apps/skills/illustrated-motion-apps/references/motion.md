@@ -155,6 +155,22 @@ nudges and its number turns **when each lands**. Leave out the ones after about 
 first when it goes. Width, height, place and words have a spring each. While close, both shapes are blurred
 together and sharpened again, so that they flow like ink. Costly, so only while it moves.
 
+**A page out of the thing that was touched** (built). The page starts where the finger was, at 20 to 44% of its size with round corners, and
+grows to the whole screen in a curve, sideways first; `.41/.82`. The page behind steps back to 90% and darkens. Going back shrinks into the same
+place, `.35/.94`, also under the finger. What spends money comes from below instead, so that it feels different from looking.
+
+**Words that keep their letters** (built). When a button goes from "Review $100 of Solana" to "Buy $100 of Solana", the
+parts both have glide to their new place, `.34/.81`, and only the new word fades in. It reads as one button with a next step. Match pieces of two letters
+or more and never let them cross. Long or very large text just changes.
+
+**A tray that fits** (built). It springs to the height of its content, `.36/.88`, when the next step is taller or shorter. The first time it has that height
+at once.
+
+**Tabs know their side** (built). Pages slide in from the side the finger went to. Pages that always come from the right feel lost.
+
+**Something on its way** (built). An object leaves the sender, follows an arc of small dots and reaches the person, again and again while it really is on its
+way. At arrival the colour of the page spreads from there and the words change: "Ada has it".
+
 **A hand that shows how.** A hand slides along the real path for about 1.4 s, fades, waits, and repeats every 2.8 s
 while the object follows by a few degrees. It goes at the first touch.
 
@@ -185,4 +201,6 @@ the randomness so that replays match. Drop the swaying under Reduce Motion.
 | Empty for a moment between screens | Old scene removed before the new one is painted; measured .3 to .4 s in two good apps |
 | Text looks double while something grows | Small and large version fade at the same time; let the first go before the second comes |
 | Like a glitch, when many things change at once | No order: let them stop one after the other |
+| Things fall, stop, and fall again later | They balance on each other. See "Hold and physics" in `use-cases.md` |
+| Ordinary, though everything is smooth | Pages open the system's way while the content plays. Give the openings an idea too |
 | Stuttering | See performance in `architecture.md` |

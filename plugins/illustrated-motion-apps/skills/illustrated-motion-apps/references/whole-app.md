@@ -1,8 +1,8 @@
 # A whole app
 
-Contents: what this is based on, asking first, a tool and not a game, choosing screens, layers, one gesture each, naming places,
+Contents: what this is based on, asking first, a tool and not a game, no plain page, choosing screens, layers, one gesture each, naming places,
 the character as the user, showing instead of telling, rewards, looking back, random looks,
-settings, goals and plans, body and food, order of work, checking.
+settings, goals and plans, body and food, money and trust, order of work, checking.
 
 ## What this is based on
 
@@ -78,6 +78,23 @@ Keep the play in the **response**: food flies to the character, digits roll, bar
 That is where an app earns its charm without costing anyone time. Removing a finished scene hurts;
 ask of each one what a person learns from it that a row would not tell them.
 
+## No plain page
+
+The daily pages get all the care, and the owner then opens the passcode page. In the wallet Satchi these came back as "too
+plain", one at a time, over many rounds: opening screen, sign-up, passcode, notifications, settings, "on its way", and the
+way pages open. Do them in one pass, before showing the app as finished:
+
+1. List **every** page and state, the rare ones too: passcode, scan, empty, receipt, waiting, done, about.
+2. Take a picture of each and put them **on one sheet**. The plain ones show at once, and so do two that look the same.
+3. For each plain one, find the one thing that is true **only there**, and let that be the picture: the passcode character covers
+   its eyes while you type; the payment flies from you to the person; connected apps hang on cords that can be cut.
+4. Decoration that has nothing to do with the page is not that thing. Coins floating round a passcode were turned down.
+
+The last page of a job (paid, sent, saved) is the one people wait on and remember. It gets as much care as the first.
+
+**A tidy first version is not enough** when the owner wants people to say wow. Put your sheet beside three of the best apps of that kind and
+write down, for each page, what theirs does that yours does not. Do that before the owner has to.
+
 ## Choosing screens
 
 1. Write what people do **daily** (log, look), **weekly** (review, plan) and **now and then**
@@ -115,6 +132,11 @@ edges, paler (15 to 30%).
 **Records are a list.** What was eaten, spent or done goes in ordinary rows: picture, name, one line,
 amount at the end, and one action. Give the rows colour through the picture and the tint behind it.
 **Choosing** may be a shelf or a rail, since looking around is part of it.
+
+**Or a coloured top.** The top third is one flat, strong colour with the title, the number and the object; a white sheet with round corners
+covers the rest and holds the list. Black text on the colour, no gradients, no glow. The colour may mean something (green for a
+good day). It keeps the number and the list in place, so it still reads as a tool. Used on all pages of the wallet Satchi, whose owner turned down
+the paler version. Choose one of the two for the whole app.
 
 Two or three strong coloured cards on a white page give more character than a different world for each
 tab. Pages of one app should look related; only a recap may take the whole screen in colour.
@@ -313,12 +335,30 @@ app for release needs a professional to look at them.
 - Goals change by at most 15%, with a floor.
 - The body questions say why each is asked, and one may be left unanswered.
 
+## Money and trust
+
+For wallets, banking, shops, anything that holds something valuable. From building Satchi, a **practice** wallet; an app with
+real money needs security and legal people as well.
+
+- **It must say at once what kind of money app it is.** The real logos, prices with their change, the network names. A character alone says "game".
+- **Check before confirming**, in words with ticks: what arrives, the fee, what is left, that the address fits the network, whether you have sent to
+  it before. Stop an address that imitates a known one, and show the whole address.
+- **Make the wrong thing impossible** where you can: offer only the coins this person can receive.
+- Honest states after it: on its way, there, failed with the money back. Never "sent" as if it had arrived.
+- Let people see and end what others may do with their money: "Pond can spend all your USDC", with one button to stop it.
+- Prices that are examples, saved or late are **marked where they are shown**, on every page.
+- Hiding all amounts is one tap, and then hides them everywhere, screen reader included.
+- Finance words on the buttons ("Stake", "Fee"), the metaphor only in the picture.
+- In a demo: never ask for a real card, bank account, document or secret words; use addresses that cannot be real; say that it is practice money on the first page. List
+  everything pretend in the report.
+- Test the sums from outside: buy, sell, swap and send in the running app, and compare the balances before and after.
+
 ## Order of work
 
 1. The questions under "Ask first", then the table of screens, agreed with the user. 2. The daily screen to full quality, alone.
 **Do the glance test here**, before anything is built on top.
 3. The character, still and small. 4. The other tabs. 5. Onboarding, last, since it uses parts of
-all. 6. The rare pages. 7. Settings. After each: pictures at two sizes, tests, a real touch.
+all. 6. The rare pages. 7. Settings. 8. The sheet of all pages, under "No plain page". After each: pictures at two sizes, tests, a real touch.
 
 Build each page as a list of named parts from the start (`architecture.md`). Splitting ten
 finished pages afterwards broke four things.
@@ -339,4 +379,6 @@ finished pages afterwards broke four things.
 - [ ] Nothing praises eating less
 - [ ] The first screen was looked at empty, half done, all done, on a free day, and with one item more than fits
 - [ ] Settings say where the data is; the privacy policy matches what the code does
+- [ ] All pages and states were looked at together on one sheet, and none is plain or a double
+- [ ] Money: the check before confirming, honest states, and examples marked as examples
 - [ ] What is pretend (accounts, sensors, reminders) is listed in the report

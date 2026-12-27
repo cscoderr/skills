@@ -95,6 +95,11 @@ Turning objects in 3D: the `rendered-3d-objects` skill.
 - Loose objects (rain, coins, fruit): circles against circles and walls, 3 passes a step, up to
   about 40, sleeping when slow. Drive it through `clock.run`, which ends when they sleep. Reduce
   Motion: they are simply there.
+- **A pile has to come to rest once, and stay.** In a first version coins paused and fell on up to a second later, which people
+  saw as a fault. The cure: small steps of equal length (about 5.6 ms) however late the frame; push a thing that stands on the very top of another
+  one off to a side; after each step cut its speed to how far it really moved; damp what is held from both sides; and when nothing was fast for 8
+  frames, stop working it out until a finger or a tilt wakes it. Test it with many random piles: each lands in one go, within 2 s.
+- Falling things must not cross the title. Fade them in below it.
 - The result goes somewhere visible: it flies to its tab and the tab shows it.
 
 Wrong: .4 s of empty screen between the scene and the result, seen in a reference; keep the
@@ -134,6 +139,10 @@ marked as such, and can be corrected. The list keeps its place if the user scrol
 - The amount is in the button: "Send $50". Currency and decimals smaller, 40 to 45% m.
 - Say only what is true: "Sending", "On its way", "Mia has it". An approval by someone else is
   `Slid.waiting`, "Asking Dad", until the answer comes, also after a restart.
+- Order for sending: **who**, then what and how much, then the check, then the gesture. The person first makes the later choices smaller.
+- The check says in words what will happen and what looks wrong. What belongs on it: "Money and trust" in `whole-app.md`.
+- The page after it is a place, not a receipt: see "Something on its way" in `motion.md`. The receipt is one tap further.
+- What is still on its way stands on top of the history, with the time left, until it is there.
 - Sliding suits things that are hard to undo; a tap suits the rest.
 - Coins arrive first, then the number turns. The new line appears on top of the list.
 - Colours: one hue. Green and red only with a sign or a word: "+ $3", "- $3".

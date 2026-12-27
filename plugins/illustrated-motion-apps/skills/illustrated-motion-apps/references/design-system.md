@@ -38,6 +38,13 @@ captions had 2.5:1 to 3.9:1 and fail. The same look at 4.6:1 is as quiet and can
 objects without boxes. See "Layers" in `whole-app.md`. When a colour fills the page, let it spread from the
 point that was touched.
 
+**Choosing the main colour.** Look at the character and the objects **on** it, large, before deciding: gold and skin tones die on
+pink and cream, and stand out on a clear blue. Then see it as a whole page, not as a swatch. If a colour is changed late, search the
+app icon, the splash picture, the favicon and the rendered art for the old one.
+
+**Other people's marks** (coins, banks, cards, shops) are used as they are: their own drawing and colours, inside your shape. Note their source, and leave clear space so that
+round ones are not clipped by their frame or their neighbour.
+
 ## Type
 
 | Role | Size / weight | On Android (M3) |
@@ -121,6 +128,8 @@ difference between a demo and an app.
 
 The heading has to be true in every state too. "Left today" over "All done", or "Left on Monday" for a Monday that
 is finished, is a sentence nobody would say. Read heading, number and pill aloud together, for each state.
+
+**One message for one event.** If the open page already says it, no banner does. Two of them at once cover the title and read as two events.
 
 **Draw every count, not only the nice one.** Whatever repeats (stickers on a card, chips, avatars) gets a picture with
 1, 2, 5, 7, 8, 9 and 11 of them:

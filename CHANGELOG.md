@@ -5,7 +5,19 @@
 - From building a habit tracker: a page for making a thing, what belongs in settings and a privacy policy, and a
   calendar as a map.
 - States for "nothing left" and "nothing planned", and layouts that hold for any number of items.
+- From building a practice crypto wallet: a pass over all pages so that none is plain, a coloured top as the second kind of layout,
+  rules for apps that hold money, piles that come to rest, and pages that open out of what was touched.
+- An optional React Native reference: springs, styles, page openings, trays and the traps of the web build.
+- Films of a finished app: one quiet recorded click instead of effects, two takes compared, and a short cut for posting.
 - More traps when checking: tidy example data, text that just fits, fixed waits, and the owner's own data on a device.
+
+## mascot-onboarding, not released yet
+
+- Passcode and secret word steps, one scene for the whole flow, and a welcome page that shows what kind of app it is.
+
+## rendered-3d-objects, not released yet
+
+- Objects that change instead of turning, such as a purse that opens, and flat logos made into coins.
 
 ## illustrated-motion-apps 0.2.0
 

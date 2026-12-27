@@ -24,7 +24,8 @@ related colours, each checked for contrast.
 
 ## Kinds of steps
 
-**Welcome.** The character is doing what the app does. A title, one line, "Get started",
+**Welcome.** The character is doing what the app does, with the real things of the app (coins, prices, books), so the page also says what kind of
+app it is. A very large character should meet the background: the same colour at its lower edge, so that it grows out of the page and is not pasted on it. A title, one line, "Get started",
 and "I already have an account". Terms in small but readable text.
 
 **Try it.** One gesture of the real app: approve a card, swipe one, log one. The character
@@ -58,6 +59,14 @@ light up and become chips under the field, which can be removed: "Spanish" "by J
 opens with dressing up a figure looks like a game; one that opens with "What is your goal?" says what it is
 for. (From building Nom: goal and body, the daily number, then the character, then the account.)
 
+**Passcode.** Usually the plainest page of an app, so give it the character: it looks away or covers its eyes while the digits go in, and the
+dots are something of its own (rings on its clasp that turn gold). The keypad is a real one with 44 pt keys or more. Entering it a second time says "Once more". Wrong: the dots shake
+once, and after several tries it says in words how long to wait. The same page opens the app later. (From building Satchi, a practice wallet.)
+
+**Something only the user may keep** (secret words, a recovery code). Say first what it is and that nobody can give it back. Show it only after a tap, with "nobody is
+looking". Then check it with two or three of the words, as something to do and not as a test: throwing the right ones into the purse. A demo makes up its own
+words and never asks for real ones. (Same source.)
+
 **Making it.** Only if there is work to do. Name each part as it is finished: "Your bedtime:
 22:45". 2 to 4 s at most; if it takes less, show less. If it can fail, have a retry.
 
@@ -74,6 +83,8 @@ real action (wide) and "Look around" (narrow). The character is next to it, cont
 - The button does not move or fade. Only its words change.
 - An answer can travel: the chosen card shrinks into the bubble of the reply (.25 s), and
   the character answers .4 s later.
+- One scene from the first page to the last beats a well-made page for each step. A sign-up that changed its picture on every step was sent back; the
+  one in which the same character held, hid and filled the same card was kept.
 - With Reduce Motion: fades of .2 s, and no travelling.
 
 ## Reactions

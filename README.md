@@ -27,6 +27,7 @@ It includes:
 - an optional Flutter starter app with a spring engine, a drawing format, scripted touches and tests
 - scripts that split a video into frames, measure its motion and compare it with your app
 - reference notes on whole apps, use cases, a design system, motion, art, architecture and verification
+- optional notes for Flutter and React Native
 
 ### Install
 

@@ -1,7 +1,7 @@
 # From an idea to an atlas
 
-Contents: writing an object, shapes, materials, when it looks wrong, sizes, other
-renderers.
+Contents: writing an object, shapes, materials, when it looks wrong, sizes, objects that change, logos as
+coins, other renderers.
 
 ## Writing an object
 
@@ -94,6 +94,23 @@ Knitting and wool are shape, not colour: a small wave added to the distance
 
 Stay below 4096 px a side: some Android phones cannot show larger pictures. Memory is
 width x height x 4 whatever the file size.
+
+## An object that changes instead of turning
+
+The same renderer makes a character with states, such as a purse that opens. Used in the wallet Satchi:
+
+- Put a value in the object file (`#define OPEN 0.f` unless it is given) and render 6 to 8 steps of it at one angle. Pack them like angles. The app shows the step
+  that is nearest to its spring, so opening can be interrupted.
+- **Front and back as two pictures** if something goes inside: back, then the coins, then front. Render each with the other part left out.
+- Parts that move by themselves (arms, a lid) get their own strip. Draw eyes and mouth in the app over the render, so they can blink and look.
+- Shown larger than about 300 pt, render that size apart: a stretched one is soft on the most important page.
+- Leave some clear lines round each cell. Without them a neighbour shines through at the edge.
+
+## Flat logos as coins
+
+A flat mark becomes a medal by turning its picture into two tables in the object file: its colours, and for each point the distance to the edge of the
+mark, which raises it. One script then makes the whole set with the same rim and light. Keep the mark's own colours, use the owner's file and note where it came from. Small
+places (lists, buttons) keep the flat original: at 24 pt the medal cannot be read.
 
 ## Other renderers
 

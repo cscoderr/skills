@@ -93,6 +93,25 @@ A second example, the habit tracker Peel, made with these notes:
 | Map of plain squares | "Add a mascot to each box" | The day itself is the small character |
 | A finished day with a giant 0, and a seventh sticker alone on a second row | "That home card looks odd" | Words when nothing is left; draw every count |
 
+A third example, the practice crypto wallet Satchi, in React Native:
+
+| What was shown | What came back | Rule |
+|---|---|---|
+| Tidy opening, passcode, notifications and settings pages | "Too plain", page by page | One pass over all pages on one sheet |
+| Pages that open the system's way | "Too ordinary" | They grow out of what was touched |
+| Pink theme, soft gradients | "Still odd to me", "a better colour" | Flat strong colour, black text, chosen with the character on it |
+| Coins redrawn in the app's style | "Use the real icons" | Other people's marks as they are; 3D only for the big moments |
+| Coins round the passcode | "Doesn't go well" | The picture has to belong to that page |
+| Coins that fall, pause, and fall on | A fault, not a style | A pile comes to rest once |
+| Asking for documents at the start | "Remove that" | A demo does not need the dull steps of the real thing |
+| Garden as the main thing on Earn | Leans to a game | Rate and amount first, garden a third smaller |
+| Styles inside the markup | Take them out | Constants under the page, shared ones in one file |
+| Film with chimes, coins and whooshes | "Sounding like a game app" | No tuneful sounds |
+| The same film with taps and buzzes made from sums | "Worse than the previous one" | One recorded click on buttons, nothing else |
+
+Two wallets were read about and not used by hand: Phantom and Trust Wallet, for the check before confirming and for ending what connected
+apps may do. The designer of Family has written about its motion (https://benji.org/family-values): words that keep their letters, trays that fit, tabs that know their side.
+
 Everyday apps were read about for **which screens people expect**, from their store pages and
 reviews, not used by hand: Sweatcoin, Yazio, MyFitnessPal, Lifesum, Lose It, Finch, Cal AI, Duolingo.
 No numbers or drawings were taken from them.

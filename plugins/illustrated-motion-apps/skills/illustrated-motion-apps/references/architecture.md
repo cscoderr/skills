@@ -108,6 +108,7 @@ For damping 1: `b = v + w*d`, `e = exp(-w*dt)`, `off = (d + b*dt)*e`, `v = b*e -
 - Text grows with the user's text size. Lay out from the height it has, not from a guess. See "Text size" in
   `design-system.md`.
 - What a finger holds, slides or turns needs another way for a screen reader and a keyboard.
+- What is hidden must not take touches. Opacity 0 is still there for the finger: move it away or turn its touches off.
 - Edge swipe goes back; sheets drag down; nothing essential sits only behind a gesture. Respect safe areas.
   Consider dark mode, or say it is not covered.
 - Android: Back closes what is on top, and leaves the app only when nothing is open. Use its own system font.
